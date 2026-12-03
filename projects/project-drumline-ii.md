@@ -1,7 +1,8 @@
 # Project Drumline II
 
 **Status:** Complete — incident analysed and reported  
-**Repos:** https://github.com/IRsoctierDT/Project-Drumline-II
+**Repos:** https://github.com/IRsoctierDT/Project-Drumline-II  
+**Live preview:** https://irsoctierdt.github.io/Project-Drumline-II/
 
 SOC incident response and automated log analysis built around a multi-stage Linux web-to-database intrusion (`INC-2026-0419`). Multi-source correlation confirms a 96-minute intrusion with 14.8 MB of staged exfiltration.
 

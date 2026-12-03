@@ -1,7 +1,8 @@
 # Vanguard Ledger
 
 **Status:** Complete — audit and remediation documented  
-**Repos:** https://github.com/IRsoctierDT/Vanguard-Ledger
+**Repos:** https://github.com/IRsoctierDT/Vanguard-Ledger  
+**Live preview:** https://irsoctierdt.github.io/Vanguard-Ledger/
 
 End-to-end security assessment of a multi-tenant B2B invoicing and finance portal (TypeScript, React, Express, SQLite). Ten vulnerability classes spanning the OWASP Top 10 (2025) and OWASP API Security Top 10 are taken from discovery through remediation and live HTTP verification.
 
