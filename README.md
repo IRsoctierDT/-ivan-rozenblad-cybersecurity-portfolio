@@ -15,6 +15,7 @@ Security engineering portfolio for **Ivan Rozenblad** (Emeryville / SF Bay Area)
 | **Vanguard Ledger** | Web app security audit: ten OWASP Top 10 (2025) / API Top 10 findings, remediated with before/after HTTP proof | [repo](https://github.com/IRsoctierDT/Vanguard-Ledger) · [brief](./projects/vanguard-ledger.md) |
 | **Project Drumline II** | SOC incident response: multi-source log correlation (Nginx, OpenSSH, Sysmon Linux, Zeek DNS) with ATT&CK-mapped timeline | [repo](https://github.com/IRsoctierDT/Project-Drumline-II) · [brief](./projects/project-drumline-ii.md) |
 | **Palisade** | AWS baseline hardening, CloudTrail detection and audit-ready incident reporting | [repo](https://github.com/IRsoctierDT/Palisade) · [brief](./projects/palisade.md) |
+| **Opportunity Threat Model** | Cloud threat model (four trust boundaries, nine-threat STRIDE matrix) with a multi-cloud IAM posture workbench | [repo](https://github.com/IRsoctierDT/Opportunity-Threat-Model) · [brief](./projects/opportunity-threat-model.md) |
 
 Also building a private **Brotherhood Accountability** system (local-first, passkeys, witnessed commitments).
 
