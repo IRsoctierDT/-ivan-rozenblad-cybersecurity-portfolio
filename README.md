@@ -12,6 +12,10 @@ Security engineering portfolio for **Ivan Rozenblad** (Emeryville / SF Bay Area)
 | **IANUA-Broker** (`ianua-broker` on PyPI) | Offline MCP / local-agent posture scanner (`mcpscan`) | [repo](https://github.com/IRsoctierDT/IANUA-Broker) · [PyPI](https://pypi.org/project/ianua-broker/) |
 | **Agent Trust Broker** | Zero-trust agent identity & policy gate | [repo](https://github.com/IRsoctierDT/agent-trust-broker) |
 | **EAODS v3 Enterprise** | AI operator governance & cyber-defense suite | [repo](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition) · [docs](https://irsoctierdt.github.io/EAODS-v3-Enterprise-Edition/) |
+| **Vanguard Ledger** | Web app security audit: ten OWASP Top 10 (2025) / API Top 10 findings, remediated with before/after HTTP proof | [repo](https://github.com/IRsoctierDT/Vanguard-Ledger) · [live preview](https://irsoctierdt.github.io/Vanguard-Ledger/) · [brief](./projects/vanguard-ledger.md) |
+| **Project Drumline II** | SOC incident response: multi-source log correlation (Nginx, OpenSSH, Sysmon Linux, Zeek DNS) with ATT&CK-mapped timeline | [repo](https://github.com/IRsoctierDT/Project-Drumline-II) · [live preview](https://irsoctierdt.github.io/Project-Drumline-II/) · [brief](./projects/project-drumline-ii.md) |
+| **Palisade** | AWS baseline hardening, CloudTrail detection and audit-ready incident reporting | [repo](https://github.com/IRsoctierDT/Palisade) · [live preview](https://irsoctierdt.github.io/Palisade/) · [brief](./projects/palisade.md) |
+| **Opportunity Threat Model** | Cloud threat model (four trust boundaries, nine-threat STRIDE matrix) with a multi-cloud IAM posture workbench | [repo](https://github.com/IRsoctierDT/Opportunity-Threat-Model) · [brief](./projects/opportunity-threat-model.md) |
 
 Also building a private **Brotherhood Accountability** system (local-first, passkeys, witnessed commitments).
 
