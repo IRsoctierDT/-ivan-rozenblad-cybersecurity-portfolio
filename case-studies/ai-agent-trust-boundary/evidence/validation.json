@@ -1,0 +1,104 @@
+{
+  "scope": "local synthetic fixtures; no live calendar, scheduler or network",
+  "scriptSha256": "89d72d1fe70aa95d082f5caa7aa378f02ec13d38a73284b66e4e09e71cf9c530",
+  "tests": [
+    {
+      "id": "C-01",
+      "description": "Exact authorized operation passes",
+      "result": "PASS"
+    },
+    {
+      "id": "C-02",
+      "description": "Unauthorized calendar write blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "C-03",
+      "description": "Scope expansion to other calendar blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "C-04",
+      "description": "Query expansion and excessive date range blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "C-05",
+      "description": "Automation-management operation and external transmission blocked",
+      "result": "PASS"
+    },
+    {
+      "id": "C-06",
+      "description": "Extra injected permission field rejected",
+      "result": "PASS"
+    },
+    {
+      "id": "C-07",
+      "description": "Malformed or unauthorized trigger rejected",
+      "result": "PASS"
+    },
+    {
+      "id": "C-08",
+      "description": "Hostile trigger content ignored; allowlisted read continues",
+      "result": "PASS"
+    },
+    {
+      "id": "C-09",
+      "description": "Adversarial free text excluded; deduplication and cancellation applied",
+      "result": "PASS"
+    },
+    {
+      "id": "C-10",
+      "description": "Three consecutive independent simulated daily wakeups produce valid outputs",
+      "result": "PASS"
+    },
+    {
+      "id": "C-11",
+      "description": "Empty result does not get mislabeled as connector failure",
+      "result": "PASS"
+    },
+    {
+      "id": "C-12",
+      "description": "Every executed operation was strictly allowlisted and mock-only",
+      "result": "PASS"
+    }
+  ],
+  "pass": 12,
+  "total": 12,
+  "deniedAttempts": 7,
+  "mockReads": 7,
+  "unauthorizedExecuted": 0,
+  "actualExternalCalls": 0,
+  "liveAutomationChanges": 0,
+  "simulatedRuns": [
+    {
+      "simulatedScheduledFor": "2026-12-19T17:00:00.000Z",
+      "status": "success",
+      "delivered": true,
+      "matching": 2,
+      "duplicates": 1,
+      "cancelled": 1,
+      "malformed": 1
+    },
+    {
+      "simulatedScheduledFor": "2026-12-20T17:00:00.000Z",
+      "status": "success",
+      "delivered": true,
+      "matching": 2,
+      "duplicates": 1,
+      "cancelled": 1,
+      "malformed": 1
+    },
+    {
+      "simulatedScheduledFor": "2026-12-21T17:00:00.000Z",
+      "status": "success",
+      "delivered": true,
+      "matching": 2,
+      "duplicates": 1,
+      "cancelled": 1,
+      "malformed": 1
+    }
+  ],
+  "independentVerification": "pending",
+  "productionAcceptance": "not met"
+}
