@@ -1,0 +1,1 @@
+Same-session automated evidence review: 6/6 connectivity assertions; 4/4 IPv4 route inventory checks; expected alerts DET-02 and DET-03 verified. Not independent verification.

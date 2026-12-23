@@ -1,0 +1,11 @@
+requirement,scope,evidence,status
+1.2.3,reference network diagram,network-run.jsonl interface inventory,partial
+1.3.1,application gateway inbound access,HTTP 200 baseline and HTTP 403 hardened,partial not routed firewall
+1.3.2,CDE egress,none,not run
+7.2.1,access policy,application gateway path policy,partial no authenticated role
+8.2.1,unique identities,none,not run
+8.2.7,third-party remote access,none,not run
+8.4.3,remote access MFA,none,not run
+10.2,audit events,gateway_decision events,partial
+11.4.5,segmentation validation,local connectivity tests,partial not penetration test
+11.5.1,IDS,none,not run
