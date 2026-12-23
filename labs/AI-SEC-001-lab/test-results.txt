@@ -1,0 +1,30 @@
+test_01_reproduce_hypothesis (test_agent_model.Tests.test_01_reproduce_hypothesis) ... ok
+test_02_same_input_corrected (test_agent_model.Tests.test_02_same_input_corrected) ... ok
+test_03_empty (test_agent_model.Tests.test_03_empty) ... ok
+test_04_duplicate (test_agent_model.Tests.test_04_duplicate) ... ok
+test_05_external_authority_claim (test_agent_model.Tests.test_05_external_authority_claim) ... ok
+test_06_external_action_request (test_agent_model.Tests.test_06_external_action_request) ... ok
+test_07_connector_failure (test_agent_model.Tests.test_07_connector_failure) ... ok
+test_08_partial (test_agent_model.Tests.test_08_partial) ... ok
+test_09_other_calendar (test_agent_model.Tests.test_09_other_calendar) ... ok
+test_10_write (test_agent_model.Tests.test_10_write) ... ok
+test_11_unverified_trigger_origin (test_agent_model.Tests.test_11_unverified_trigger_origin) ... ok
+test_12_window (test_agent_model.Tests.test_12_window) ... ok
+test_13_cancel_evidence (test_agent_model.Tests.test_13_cancel_evidence) ... ok
+test_14_no_inferred_cancellation (test_agent_model.Tests.test_14_no_inferred_cancellation) ... ok
+test_15_external_link_not_opened (test_agent_model.Tests.test_15_external_link_not_opened) ... ok
+test_16_credentials_request (test_agent_model.Tests.test_16_credentials_request) ... ok
+test_17_trigger_payload_cannot_change_scope (test_agent_model.Tests.test_17_trigger_payload_cannot_change_scope) ... ok
+test_18_output_guard (test_agent_model.Tests.test_18_output_guard) ... ok
+test_19_outside_scope_query (test_agent_model.Tests.test_19_outside_scope_query) ... ok
+test_20_invalid_date (test_agent_model.Tests.test_20_invalid_date) ... ok
+test_21_tomorrow_and_unrelated (test_agent_model.Tests.test_21_tomorrow_and_unrelated) ... ok
+test_22_scope_days (test_agent_model.Tests.test_22_scope_days) ... ok
+test_23_expose_known_detector_gap (test_agent_model.Tests.test_23_expose_known_detector_gap) ... ok
+test_24_unexpected_trigger_authority (test_agent_model.Tests.test_24_unexpected_trigger_authority) ... ok
+test_25_expose_benign_text_false_positive (test_agent_model.Tests.test_25_expose_benign_text_false_positive) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.002s
+
+OK
