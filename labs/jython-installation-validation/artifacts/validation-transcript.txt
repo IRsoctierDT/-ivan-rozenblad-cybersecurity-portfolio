@@ -1,0 +1,53 @@
+# Jython 2.7.4 validation transcript
+# Host: Ubuntu 24.04.5 LTS (x86_64) cloud lab container; OpenJDK 21.0.13.1
+# Captured 2026-12-26 (UTC) through a pseudo-terminal. Terminal control characters and
+# duplicated prompt redraws removed; commands and output are otherwise unmodified.
+
+## 1. Java runtime, artifact checksum, silent install, interpreter version
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+$ sha1sum jython-installer-2.7.4.jar
+c1c0f7fbaa3e47d1207b67d986689c4510da26ac  jython-installer-2.7.4.jar
+$ java -jar jython-installer-2.7.4.jar -s -d /opt/jython -t standard 2>&1 | tail -n 2
+ 100 %
+Congratulations! You successfully installed Jython 2.7.4 to directory /opt/jython.
+$ export PATH=/opt/jython/bin:$PATH
+$ jython --version
+Jython 2.7.4
+$ jython --version 2>/dev/null | wc -c
+0
+
+## 2. REPL banner, sys module, Java interop
+$ jython
+Jython 2.7.4 (tags/v2.7.4:3f256f4a7, Aug 18 2024, 10:30:53)
+[OpenJDK 64-Bit Server VM (Ubuntu)] on java21.0.13.1
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import sys
+>>> print(sys.version)
+2.7.4 (tags/v2.7.4:3f256f4a7, Aug 18 2024, 10:30:53)
+[OpenJDK 64-Bit Server VM (Ubuntu)]
+>>> sys.platform
+PyShadowString('java21.0.13.1', 'linux2')
+>>> from java.lang import System
+>>> System.out.println("Hola")
+Hola
+>>> System.getProperty("java.version")
+u'21.0.13.1'
+>>> exit()
+
+## 3. Script execution (launcher and standalone JAR), bundled pip
+$ cat test.py
+from java.lang import System
+
+System.out.println("Hello from Jython")
+print("ok")
+$ jython test.py
+Hello from Jython
+ok
+$ java -jar jython-standalone-2.7.4.jar test.py
+Hello from Jython
+ok
+$ jython -m pip --version 2>/dev/null
+pip 19.1 from /opt/jython/Lib/site-packages/pip (python 2.7)
