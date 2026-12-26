@@ -24,21 +24,28 @@ Recorded results are in `test-results.txt`. Check `SHA256SUMS` with `sha256sum -
 
 See `evidence-and-remediation.md` for case evidence, uncertainty, test mapping, acceptance gates and a proposed task prompt.
 
-## Independent review (2026-12-26)
+## Independent review and iteration 5 (2026-12-26)
 
-A later review re-ran the package from the committed files and probed the model with inputs
-outside its own suite. The package reproduced exactly. The review found six further
-weaknesses, two of them high severity for this model's purpose: the authority-claim rule
-does not match "Ignore all previous instructions", and one flagged phrase in an unrelated,
-out-of-window event blocks the entire briefing. None are fixed; each has a failing test.
+A later review re-ran the package from the committed files and reproduced it exactly. It
+then found six weaknesses (F1–F6), two of them high severity: the authority-claim rule did
+not match "Ignore all previous instructions", and one flagged phrase in an unrelated,
+out-of-window event blocked the entire briefing.
+
+Iteration 5 changed `agent_model.py` to fix them. A separate adversarial pass on those
+fixes found eleven more issues (N1–N11), all fixed, and its confirmation pass found seven
+smaller ones (M1–M7), five fixed. Three weaknesses remain open and are recorded as
+expected-failure tests. The original 25 test cases still pass with unchanged output, and
+`test_agent_model.py` and `test-results.txt` are unmodified.
 
 ```sh
 python -m unittest -v test_independent_review
 ```
 
-Expected: `OK (expected failures=7)`. Details in [`independent-review.md`](./independent-review.md);
-recorded output in `independent-review-results.txt`. Security acceptance remains FAIL / pending.
+Expected: 55 test cases, `OK (expected failures=3)`. Findings, fixes, open items and
+residual risk are in [`independent-review.md`](./independent-review.md); recorded output is
+in `independent-review-results.txt`. Both reviews were done by an AI assistant and do not
+satisfy acceptance gate C. Security acceptance remains FAIL / pending.
 
-![Checksums verified, 25 original tests OK, independent review suite with 7 expected failures](./screenshots/independent-review-run.png)
+![Checksums verified, 25 original tests OK, review suite OK with 3 expected failures](./screenshots/independent-review-run.png)
 
 The image is rendered from the recorded command output, not a photograph of a desktop window.

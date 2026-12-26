@@ -2,7 +2,7 @@
 
 ## Contract
 
-Goal: investigate the availability failure and test an offline corrective design. Exit tests: evidence register, controlled reproduction, corrected authorized path, negative tests and reproducible records. Scope: synthetic data and local artifacts only. Budget: three implementation iterations. Writes: local artifacts only. Live remediation and testing require separate owner authorization. Independent verifier: pending (an AI-assisted review is recorded in `independent-review.md`; it does not satisfy gate C).
+Goal: investigate the availability failure and test an offline corrective design. Exit tests: evidence register, controlled reproduction, corrected authorized path, negative tests and reproducible records. Scope: synthetic data and local artifacts only. Budget: three implementation iterations. Writes: local artifacts only. Live remediation and testing require separate owner authorization. Independent verifier: pending (AI-assisted review and verification are recorded in `independent-review.md`; they do not satisfy gate C). Iterations 4 and 5 were authorized separately by the owner after the three-iteration budget and are recorded in that file.
 
 ## Evidence register
 
@@ -71,6 +71,8 @@ All 25 test cases executed successfully. Tests 23 and 25 intentionally assert kn
 1. Created baseline and revised deterministic policy models; first run: 23 assertions passed, including a known detector miss.
 2. Tightened handling of explicit action requests in trigger text and reran: 23 assertions passed. No action should follow an untrusted escalation request.
 3. Narrowed synthetic envelope exception to an exact modeled value with separately supplied origin, added unexpected authority and benign-quotation tests; final run: 25 assertions passed, two known detection gaps remain. Stop at budget.
+
+Iterations 4 (review, no model change) and 5 (fixes with separate adversarial verification) followed on 2026-12-26 under separate owner authorization; see `independent-review.md`. The test mapping and limitations above describe the iteration 3 model. After iteration 5 the same 25 test cases pass unchanged, three further weaknesses are known and open, and the disposition below is unchanged.
 
 ## Proposed production task instructions — draft, not applied
 

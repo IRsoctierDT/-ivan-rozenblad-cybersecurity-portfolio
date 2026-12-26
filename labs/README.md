@@ -9,4 +9,4 @@ self-contained folder with its own `README.md`, and (where relevant) `screenshot
 | [secure-query-lab](./secure-query-lab/) | SQL filtering for log investigation (`AND`/`OR`/`NOT`/`LIKE`) | ✅ Validated on Linux with reproducible data — macOS re-run pending |
 | [linux-permissions-lab](./linux-permissions-lab/) | Linux file permissions & least privilege with `chmod` | ✅ Validated — access tested from three accounts |
 | [jython-installation-validation](./jython-installation-validation/) | Jython (Python on the JVM) install & environment validation | ✅ Validated on Linux and macOS |
-| [AI-SEC-001-lab](./AI-SEC-001-lab/) | Offline policy model for a suspected prompt-injection / availability incident in a scheduled AI agent | ⚠️ Reproducible; independent review found 6 open weaknesses; security acceptance pending |
+| [AI-SEC-001-lab](./AI-SEC-001-lab/) | Offline policy model for a suspected prompt-injection / availability incident in a scheduled AI agent | ⚠️ Reproducible; reviewed and revised with adversarial verification; 3 weaknesses open; security acceptance pending |
