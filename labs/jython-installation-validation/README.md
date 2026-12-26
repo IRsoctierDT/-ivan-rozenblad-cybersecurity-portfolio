@@ -350,8 +350,27 @@ was to retry with `sudo`, which failed identically — the problem was the path,
 permissions. Returning to the download directory fixed it. The lesson I am keeping: read the
 error before escalating privilege; `sudo` was never the right tool for a file-not-found.
 
-macOS screenshots are not included yet: my Terminal window is translucent, and the captures
-show unrelated folders behind it.
+### macOS screenshots
+
+These are direct captures of the Terminal window from that session. The star and arrow
+marks are my own annotations pointing at the lines of interest. The machine hostname in the
+window title is redacted.
+
+**`java -version`, checksum verification, the `Unable to access jarfile` error, and the silent install**
+
+![macOS: java -version, checksum check, jarfile path error and silent install](./screenshots/macos-install.jpg)
+
+**`jython --version` on stderr (stdout byte count `0`) and the REPL starting on Java 27**
+
+![macOS: jython --version, empty stdout, and REPL startup with JVM warnings](./screenshots/macos-version-stderr.jpg)
+
+**REPL banner, `sys.version`, `sys.platform`, and the `java.lang.System` interop test**
+
+![macOS: REPL banner, sys module checks and Java interop](./screenshots/macos-repl-interop.jpg)
+
+**Script run via the launcher and the standalone JAR, `sw_vers`, and the native-access flag silencing the warning**
+
+![macOS: test.py runs, sw_vers output, and a warning-free run with --enable-native-access](./screenshots/macos-script-run.jpg)
 
 ---
 
