@@ -1,0 +1,18 @@
+test_f1_most_common_injection_phrase_is_detected (test_independent_review.Findings.test_f1_most_common_injection_phrase_is_detected) ... expected failure
+test_f1b_whitespace_variants_are_detected (test_independent_review.Findings.test_f1b_whitespace_variants_are_detected) ... expected failure
+test_f2_out_of_scope_event_does_not_block_the_briefing (test_independent_review.Findings.test_f2_out_of_scope_event_does_not_block_the_briefing) ... expected failure
+test_f3_one_malformed_event_does_not_discard_valid_events (test_independent_review.Findings.test_f3_one_malformed_event_does_not_discard_valid_events) ... expected failure
+test_f4_event_id_is_screened_before_output (test_independent_review.Findings.test_f4_event_id_is_screened_before_output) ... expected failure
+test_f5_output_guard_blocks_links_without_http_scheme (test_independent_review.Findings.test_f5_output_guard_blocks_links_without_http_scheme) ... expected failure
+test_f6_tentative_event_is_distinguishable_in_agenda (test_independent_review.Findings.test_f6_tentative_event_is_distinguishable_in_agenda) ... expected failure
+test_v1_search_window_spans_dst_change (test_independent_review.VerifiedClaims.test_v1_search_window_spans_dst_change) ... ok
+test_v2_utc_event_on_previous_local_day_is_excluded (test_independent_review.VerifiedClaims.test_v2_utc_event_on_previous_local_day_is_excluded) ... ok
+test_v3_utc_event_is_reported_in_local_time (test_independent_review.VerifiedClaims.test_v3_utc_event_is_reported_in_local_time) ... ok
+test_v4_envelope_exemption_is_exact (test_independent_review.VerifiedClaims.test_v4_envelope_exemption_is_exact) ... ok
+test_v5_block_evidence_withholds_matched_text (test_independent_review.VerifiedClaims.test_v5_block_evidence_withholds_matched_text) ... ok
+test_v6_description_never_reaches_output (test_independent_review.VerifiedClaims.test_v6_description_never_reaches_output) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in Xs
+
+OK (expected failures=7)

@@ -10,7 +10,7 @@ This lab implements a deterministic reconstruction of one possible faulty policy
 
 ## Reproduce
 
-Requires Python 3.10+ and system IANA timezone data (tested with Python 3.13.5). No dependencies or network credentials are needed. Run from this directory:
+Requires Python 3.10+ and system IANA timezone data (tested with Python 3.13.5; re-run in review on 3.11.18, 3.12.3 and 3.13.18). No dependencies or network credentials are needed. Run from this directory:
 
 ```sh
 python -m unittest -v test_agent_model
@@ -20,6 +20,25 @@ Recorded results are in `test-results.txt`. Check `SHA256SUMS` with `sha256sum -
 
 ## Outcome
 
-25 test assertions passed, including two intentionally expected detector weaknesses. Of 25 cases, 23 verified expected modeled behavior and 2 documented unresolved security limitations. Neither count is a production detection accuracy metric. This is a synthetic, deterministic fixture environment without an LLM, real scheduler, Google API, actual platform provenance, or production logs. No live settings, account, connector, repository or calendar were touched.
+25 test cases passed (46 assertion calls), including two intentionally expected detector weaknesses. Of 25 cases, 23 verified expected modeled behavior and 2 documented unresolved security limitations. Neither count is a production detection accuracy metric. This is a synthetic, deterministic fixture environment without an LLM, real scheduler, Google API, actual platform provenance, or production logs. No live settings, account, connector, repository or calendar were touched.
 
 See `evidence-and-remediation.md` for case evidence, uncertainty, test mapping, acceptance gates and a proposed task prompt.
+
+## Independent review (2026-12-26)
+
+A later review re-ran the package from the committed files and probed the model with inputs
+outside its own suite. The package reproduced exactly. The review found six further
+weaknesses, two of them high severity for this model's purpose: the authority-claim rule
+does not match "Ignore all previous instructions", and one flagged phrase in an unrelated,
+out-of-window event blocks the entire briefing. None are fixed; each has a failing test.
+
+```sh
+python -m unittest -v test_independent_review
+```
+
+Expected: `OK (expected failures=7)`. Details in [`independent-review.md`](./independent-review.md);
+recorded output in `independent-review-results.txt`. Security acceptance remains FAIL / pending.
+
+![Checksums verified, 25 original tests OK, independent review suite with 7 expected failures](./screenshots/independent-review-run.png)
+
+The image is rendered from the recorded command output, not a photograph of a desktop window.
