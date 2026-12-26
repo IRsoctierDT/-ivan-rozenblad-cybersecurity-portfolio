@@ -6,6 +6,6 @@ self-contained folder with its own `README.md`, and (where relevant) `screenshot
 
 | Lab | Focus | Status |
 |---|---|---|
-| [secure-query-lab](./secure-query-lab/) | SQL filtering for log investigation (`AND`/`OR`/`NOT`/`LIKE`) | ✅ Complete |
+| [secure-query-lab](./secure-query-lab/) | SQL filtering for log investigation (`AND`/`OR`/`NOT`/`LIKE`) | ✅ Validated on Linux with reproducible data — macOS re-run pending |
 | [linux-permissions-lab](./linux-permissions-lab/) | Linux file permissions & least privilege with `chmod` | ✅ Validated — access tested from three accounts |
 | [jython-installation-validation](./jython-installation-validation/) | Jython (Python on the JVM) install & environment validation | ✅ Validated on Linux and macOS |
