@@ -341,8 +341,8 @@ code, and nothing failed. They are a forward-compatibility signal: the JVM state
 future release will block the first by default and remove the second, at which point this
 Jython release may stop working on the newest JDKs without extra flags. The launcher passes
 JVM options through with a `-J` prefix, so the documented remedy for the first warning is
-`jython -J--enable-native-access=ALL-UNNAMED`. I confirmed the launcher accepts that option
-on Java 21; I have not yet confirmed that it silences the warning on Java 27.
+`jython -J--enable-native-access=ALL-UNNAMED`. I confirmed on this Mac that with that option
+the four native-access warning lines no longer appear on Java 27.
 
 **2. I reproduced the `Unable to access jarfile` error.** I ran the installer after changing
 back to my home directory, so the relative filename no longer resolved. My first reaction
