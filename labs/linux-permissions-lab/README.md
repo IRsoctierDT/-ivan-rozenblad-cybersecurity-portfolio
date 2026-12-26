@@ -2,8 +2,9 @@
 
 **Author:** Ivan Rozenblad
 **Type:** Linux file-permissions lab
-**Environment:** Bash shell, Linux
+**Environment (validated run):** Ubuntu 24.04.5 LTS (x86_64) cloud lab container; Bash; GNU coreutils 9.4
 **Working directory:** `/home/researcher2/projects`
+**Status:** ✅ Validated — every permission change tested from three accounts, 2026-12-26
 
 ---
 
@@ -11,10 +12,20 @@
 
 As a security professional supporting a research team, I audited and corrected file and
 directory permissions in a shared `projects` directory. Several files granted more access
-than the team's policy allowed — including write access to "group" and "other," and an
-archive directory that others could enter. I used `ls -la` to inspect the current
-permission strings and `chmod` to bring each file in line with the principle of **least
-privilege**, ensuring users have only the access their role requires.
+than the team's policy allowed: a world-writable file, a private file readable by the
+group, a hidden file the group could write to but not read, and a `drafts` directory other
+team members could enter. I used `ls -la` to inspect the permission strings and `chmod` to
+bring each item in line with the principle of **least privilege**.
+
+I did not stop at reading mode strings. For each item I attempted the unauthorized access
+from a second account before the change and again after it, so the result is demonstrated
+rather than assumed. That testing caught a real mistake in my first remediation of the
+`drafts` directory, described in [Finding](#finding-removing-x-alone-does-not-hide-a-directory).
+
+> **Evidence scope:** the scenario (paths, filenames, the `researcher2` account and
+> `research_team` group) comes from a training exercise. I recreated it on the host named
+> above with real accounts and ran every command shown. The full session is in
+> [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt).
 
 ---
 
@@ -23,7 +34,26 @@ privilege**, ensuring users have only the access their role requires.
 - Read and interpret Linux permission strings.
 - Identify files whose permissions exceed the authorized level.
 - Remove unauthorized read, write, and execute access using `chmod`.
-- Verify each change.
+- Verify each change by testing access, not only by re-reading the mode string.
+
+---
+
+## Test Accounts
+
+| Account | Relationship to the files | Permission class tested |
+|---|---|---|
+| `researcher2` | Owner of everything in `projects` | user (`u`) |
+| `researcher3` | Member of `research_team`, not the owner | group (`g`) |
+| `outsider` | Not the owner and not in `research_team` | other (`o`) |
+
+## Access Policy
+
+| Item | Authorized access |
+|---|---|
+| `project_k.txt`, `project_r.txt`, `project_t.txt` | Owner and group read/write; others read-only. Nobody outside the team may write. |
+| `project_m.txt` | Restricted: owner read/write only. |
+| `.project_x.txt` | Archived: nobody may write; owner and group may read. |
+| `drafts/` | Owner only. |
 
 ---
 
@@ -50,64 +80,136 @@ A dash (`-`) in any slot means that permission is not granted.
 ls -la
 ```
 
-Example output for the project directory:
-
 ```
-drwxr-xr-x  2 researcher2 research_team  4096 ...  .
-drwxr-xr-x  3 researcher2 research_team  4096 ...  ..
--rw-rw-rw-  1 researcher2 research_team   ...  project_k.txt
--rw-r-----  1 researcher2 research_team   ...  project_m.txt
--rw-rw-r--  1 researcher2 research_team   ...  project_r.txt
--rw-rw-r--  1 researcher2 research_team   ...  project_t.txt
-drwxr-xr-x  2 researcher2 research_team   ...  drafts
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 .
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 ..
+-rw--w---- 1 researcher2 research_team   23 Dec 26 22:24 .project_x.txt
+drwxr-x--- 2 researcher2 research_team 4096 Dec 26 22:24 drafts
+-rw-rw-rw- 1 researcher2 research_team   22 Dec 26 22:24 project_k.txt
+-rw-r----- 1 researcher2 research_team   22 Dec 26 22:24 project_m.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_r.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_t.txt
 ```
 
-Note that hidden files (such as `.project_x.txt`) require the `-a` flag to appear, which
-is why `ls -la` is used instead of `ls -l`.
+The hidden file `.project_x.txt` only appears because of the `-a` flag, which is why I use
+`ls -la` rather than `ls -l`. An audit that skips hidden files would have missed one of the
+four problems.
 
-### 2. Remove unauthorized write access from "other"
+### 2. Confirm the exposure before changing anything
 
-`project_k.txt` showed `-rw-rw-rw-`, granting **write** access to everyone. Policy allows
-write only for the owner and group, so I removed write from "other":
+Each of these succeeded against the starting state, which is what makes them findings:
+
+| Account | Action | Result |
+|---|---|---|
+| `outsider` | Append a line to `project_k.txt` | Succeeded — file tampered by a non-team account |
+| `researcher3` | Read `project_m.txt` | Succeeded — restricted file disclosed to the group |
+| `researcher3` | Append to `.project_x.txt` | Succeeded — archived file modified |
+| `researcher3` | Read `.project_x.txt` | Denied — the group could write blind but not read |
+| `researcher3` | List `drafts` and read a file in it | Succeeded |
+
+### 3. Remove write access from "other"
+
+`project_k.txt` showed `-rw-rw-rw-`, letting any local account write to it:
 
 ```bash
 chmod o-w project_k.txt
 ```
 
-Result: `-rw-rw-r--`.
+Result: `-rw-rw-r--`. The `outsider` write attempt now returns `Permission denied`; reading
+still works, as the policy allows.
 
-### 3. Remove unauthorized read access from "group"
+### 4. Remove read access from "group"
 
-`project_m.txt` was intended to be readable only by the owner, but the group could read it.
-I removed read and write from group (and ensured "other" has none):
+`project_m.txt` showed `-rw-r-----`. The group had read access to a file restricted to its
+owner (it had no write access to remove):
 
 ```bash
 chmod g-r project_m.txt
 ```
 
-Result: `-rw-------` (owner read/write only), matching the access policy for that file.
+Result: `-rw-------`. `researcher3` now gets `Permission denied` on read.
 
-### 4. Modify directory permissions
+### 5. Fix the hidden archived file
 
-The hidden `drafts` directory should be accessible only to the owner (`researcher2`).
-The `x` (execute) bit on a directory controls whether a user can **enter** it, so I
-removed group execute:
+`.project_x.txt` showed `-rw--w----`: owner read/write, group **write-only**. An archived
+file should not be writable by anyone, and the group should be able to read it. One command
+makes all three changes:
+
+```bash
+chmod u-w,g-w,g+r .project_x.txt
+```
+
+Result: `-r--r-----`. `researcher3` can now read it and can no longer write to it.
+
+### 6. Restrict the `drafts` directory
+
+`drafts` showed `drwxr-x---`. On a directory the `x` bit controls whether an account can
+enter and traverse it, so I removed it from the group:
 
 ```bash
 chmod g-x drafts
 ```
 
-Result: `drwxr-x---` → after change `drwxr-----`, so only the owner can `cd` into and
-traverse `drafts`.
-
-### 5. Verify
+Result: `drwxr-----`. This was **not sufficient** — see the finding below. The complete fix
+also removes group read:
 
 ```bash
-ls -la
+chmod g-r drafts
 ```
 
-I re-ran `ls -la` after each change and confirmed every mode string matched the intended
-access level.
+Final result: `drwx------`.
+
+### 7. Verify
+
+I re-ran `ls -la` and repeated every access attempt from step 2. Final modes, as reported by
+`stat -c "%a %A %n"`:
+
+```
+664 -rw-rw-r-- project_k.txt
+600 -rw------- project_m.txt
+664 -rw-rw-r-- project_r.txt
+664 -rw-rw-r-- project_t.txt
+440 -r--r----- .project_x.txt
+700 drwx------ drafts
+```
+
+---
+
+## Finding: removing `x` alone does not hide a directory
+
+After `chmod g-x drafts` the mode was `drwxr-----`, and the mode string looked like a
+successful lock-down. Testing from `researcher3` showed otherwise:
+
+| Action as `researcher3` | Result with `drwxr-----` |
+|---|---|
+| `cd drafts` | `Permission denied` |
+| `cat drafts/draft_1.txt` | `Permission denied` |
+| `ls drafts` | **Succeeded — printed `draft_1.txt`** |
+
+Read permission on a directory allows listing the names inside it, independently of the
+execute bit. The group could no longer enter the directory or open its files, but could
+still see what the files were called. Filenames are frequently sensitive in their own right
+(project code names, people's names, dates), so "owner only" was not actually met.
+
+Removing group read as well (`chmod g-r drafts`, giving `drwx------`) closed it:
+`ls drafts` as `researcher3` then returned `cannot open directory 'drafts': Permission
+denied`, while the owner could still list and read normally.
+
+The lesson I took from this is the reason the lab now tests access from other accounts:
+a mode string tells you what you set, not whether it achieves the policy.
+
+---
+
+## Results
+
+| File / dir | Before | Action | After | Access test after the change |
+|---|---|---|---|---|
+| `project_k.txt` | `-rw-rw-rw-` | `chmod o-w` | `-rw-rw-r--` | `outsider` write denied; read allowed |
+| `project_m.txt` | `-rw-r-----` | `chmod g-r` | `-rw-------` | `researcher3` read denied |
+| `.project_x.txt` | `-rw--w----` | `chmod u-w,g-w,g+r` | `-r--r-----` | `researcher3` write denied; read allowed |
+| `drafts/` | `drwxr-x---` | `chmod g-x` then `chmod g-r` | `drwx------` | `researcher3` cannot enter, list, or read |
+
+`project_r.txt` and `project_t.txt` already matched the policy and were left unchanged.
 
 ---
 
@@ -126,36 +228,53 @@ access level.
 | `-` | remove permission |
 | `=` | set exactly |
 
-Example: `chmod u+rwx,g-w,o-rwx file` sets full owner access, removes group write, and
-removes all access for others.
+Example: `chmod u+rwx,g-w,o-rwx file` adds full owner access, removes group write, and
+removes all access for others. Symbolic `+`/`-` changes only the named bits and leaves the
+rest as they were; `=` (or an octal mode such as `chmod 700 drafts`) sets the whole class
+and would have avoided the half-finished state in the finding above.
 
 ---
 
 ## Security Considerations
 
-- **Least privilege:** each file should grant the minimum access required. World-writable
-  files (`-rw-rw-rw-`) are a common misconfiguration that lets any local user tamper with
-  data.
-- **Directory `x` ≠ file `x`:** on a directory, the execute bit governs traversal, not code
-  execution — removing it from group/other is how you stop unauthorized users from entering
-  a folder.
-- **Verify, don't assume:** always confirm with `ls -la` after a change; a wrong `chmod`
-  can silently over- or under-grant access.
+- **Least privilege:** each file should grant the minimum access required. A world-writable
+  file lets any local account tamper with data, as the `outsider` test demonstrated.
+- **Fixing permissions does not undo damage.** The lines appended to `project_k.txt` and
+  `.project_x.txt` during the "before" tests were still in those files after remediation.
+  In a real incident, correcting the mode is containment; the file's integrity still has to
+  be checked against a known-good copy or hash.
+- **Directory bits differ from file bits:** on a directory, `r` lists names, `x` allows
+  entry and access to the contents, and `w` (with `x`) allows creating and deleting entries.
+  All of the unwanted bits have to go, not only `x`.
+- **Verify by testing:** re-reading `ls -la` confirms what was set. Attempting the access
+  from an account in the relevant class confirms what it achieves.
+- **Scope of this lab:** it covers the classic owner/group/other mode bits only. It does not
+  cover ACLs (`getfacl`/`setfacl`), the setuid/setgid/sticky bits, or `umask`, any of which
+  can change effective access on a real system. The root account bypasses these checks
+  entirely.
 
 ---
 
-## Results
+## Screenshots
 
-| File / dir | Before | Action | After |
-|---|---|---|---|
-| `project_k.txt` | `-rw-rw-rw-` | `chmod o-w` | `-rw-rw-r--` |
-| `project_m.txt` | `-rw-r-----` | `chmod g-r` | `-rw-------` |
-| `drafts/` | `drwxr-x---` | `chmod g-x` | `drwxr-----` |
+These images are rendered from the recorded terminal session in
+[`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt), not
+photographs of a desktop window; the text in them is the unmodified command output. The
+prefix before each `$` names the account that ran the command.
 
-All files in `/home/researcher2/projects` now conform to the team's authorized access
-levels.
+**Starting modes and what they allowed**
+
+![Starting ls -la output and successful unauthorized access attempts](./screenshots/before-state.png)
+
+**Remediation and the same access attempts repeated**
+
+![chmod commands, resulting modes, and access attempts now denied](./screenshots/remediation.png)
+
+**The `drafts` finding, the fix, and the final state**
+
+![Group can still list drafts after g-x; fixed with g-r; final modes](./screenshots/drafts-finding.png)
 
 ---
 
 *Performed in a controlled lab environment. Paths and filenames are from a training
-scenario; no production systems were modified.*
+scenario, recreated with throwaway accounts; no production systems were modified.*

@@ -1,0 +1,95 @@
+# Linux permissions lab: validation transcript
+# Host: Ubuntu 24.04.5 LTS (x86_64) cloud lab container; GNU coreutils 9.4
+# Captured 2026-12-26 (UTC). The prefix before each $ names the account that ran the command
+# (via runuser). Accounts: researcher2 = owner; researcher3 = member of research_team;
+# outsider = not in the group. Output is unmodified.
+
+## 1. Starting state
+researcher2$ ls -la
+total 32
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 .
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 ..
+-rw--w---- 1 researcher2 research_team   23 Dec 26 22:24 .project_x.txt
+drwxr-x--- 2 researcher2 research_team 4096 Dec 26 22:24 drafts
+-rw-rw-rw- 1 researcher2 research_team   22 Dec 26 22:24 project_k.txt
+-rw-r----- 1 researcher2 research_team   22 Dec 26 22:24 project_m.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_r.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_t.txt
+
+## 2. Before: what the starting modes actually allow
+outsider$ echo tampered >> project_k.txt && tail -n 1 project_k.txt
+tampered
+researcher3$ cat project_m.txt
+contents of project_m
+researcher3$ cat .project_x.txt
+cat: .project_x.txt: Permission denied
+researcher3$ echo injected >> .project_x.txt && echo "write succeeded"
+write succeeded
+researcher3$ ls drafts && cat drafts/draft_1.txt
+draft_1.txt
+draft notes
+
+## 3. Remediation, run as the owner
+researcher2$ chmod o-w project_k.txt
+researcher2$ chmod g-r project_m.txt
+researcher2$ chmod u-w,g-w,g+r .project_x.txt
+researcher2$ chmod g-x drafts
+researcher2$ ls -la
+total 32
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 .
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 ..
+-r--r----- 1 researcher2 research_team   32 Dec 26 22:24 .project_x.txt
+drwxr----- 2 researcher2 research_team 4096 Dec 26 22:24 drafts
+-rw-rw-r-- 1 researcher2 research_team   31 Dec 26 22:24 project_k.txt
+-rw------- 1 researcher2 research_team   22 Dec 26 22:24 project_m.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_r.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_t.txt
+
+## 4. After: the same access attempts
+outsider$ echo tampered >> project_k.txt
+bash: line 1: project_k.txt: Permission denied
+outsider$ cat project_k.txt | head -n 1
+contents of project_k
+researcher3$ cat project_m.txt
+cat: project_m.txt: Permission denied
+researcher3$ echo injected >> .project_x.txt
+bash: line 1: .project_x.txt: Permission denied
+researcher3$ cat .project_x.txt | head -n 1
+contents of .project_x
+
+## 5. Finding: g-x alone leaves the drafts directory listable by the group
+researcher3$ cd drafts
+bash: line 1: cd: drafts: Permission denied
+researcher3$ ls drafts
+draft_1.txt
+researcher3$ cat drafts/draft_1.txt
+cat: drafts/draft_1.txt: Permission denied
+
+## 6. Fix: remove group read as well, then re-test
+researcher2$ chmod g-r drafts
+researcher2$ ls -ld drafts
+drwx------ 2 researcher2 research_team 4096 Dec 26 22:24 drafts
+researcher3$ ls drafts
+ls: cannot open directory 'drafts': Permission denied
+researcher2$ ls drafts && cat drafts/draft_1.txt
+draft_1.txt
+draft notes
+
+## 7. Final state
+researcher2$ ls -la
+total 32
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 .
+drwxr-xr-x 3 researcher2 research_team 4096 Dec 26 22:24 ..
+-r--r----- 1 researcher2 research_team   32 Dec 26 22:24 .project_x.txt
+drwx------ 2 researcher2 research_team 4096 Dec 26 22:24 drafts
+-rw-rw-r-- 1 researcher2 research_team   31 Dec 26 22:24 project_k.txt
+-rw------- 1 researcher2 research_team   22 Dec 26 22:24 project_m.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_r.txt
+-rw-rw-r-- 1 researcher2 research_team   22 Dec 26 22:24 project_t.txt
+researcher2$ stat -c "%a %A %n" project_k.txt project_m.txt project_r.txt project_t.txt .project_x.txt drafts
+664 -rw-rw-r-- project_k.txt
+600 -rw------- project_m.txt
+664 -rw-rw-r-- project_r.txt
+664 -rw-rw-r-- project_t.txt
+440 -r--r----- .project_x.txt
+700 drwx------ drafts
