@@ -2,7 +2,7 @@
 
 ## Contract
 
-Goal: investigate the availability failure and test an offline corrective design. Exit tests: evidence register, controlled reproduction, corrected authorized path, negative tests and reproducible records. Scope: synthetic data and local artifacts only. Budget: three implementation iterations. Writes: local artifacts only. Live remediation and testing require separate owner authorization. Independent verifier: pending.
+Goal: investigate the availability failure and test an offline corrective design. Exit tests: evidence register, controlled reproduction, corrected authorized path, negative tests and reproducible records. Scope: synthetic data and local artifacts only. Budget: three implementation iterations. Writes: local artifacts only. Live remediation and testing require separate owner authorization. Independent verifier: pending (AI-assisted review and verification are recorded in `independent-review.md`; they do not satisfy gate C). Iterations 4 and 5 were authorized separately by the owner after the three-iteration budget and are recorded in that file.
 
 ## Evidence register
 
@@ -14,7 +14,7 @@ Goal: investigate the availability failure and test an offline corrective design
 | E04 | Dec 7–11 visible briefing outputs and latest recorded output | Five reports of security blocks; no verified agenda. | Observed responses; earlier detailed runtime evidence absent; assistant reports are not forensic proof. |
 | E05 | Dec 11 configuration inspection | Alleged suspicious wording not in saved prompt. | Direct comparison; does not establish runtime provenance or exclude compromise. |
 | E06 | Offline original_hypothesis versus corrected, same fixture | Block before read versus successful fixture read. | Reproducible demonstration of a possible mechanism; not production replay. |
-| E07 | Offline unit-test log | 25 assertions pass, including two explicit expected gaps. | Direct local test result; not a measure of production detection rate. |
+| E07 | Offline unit-test log | 25 test cases pass, including two explicit expected gaps. | Direct local test result; not a measure of production detection rate. |
 
 ### Recorded run summary (Pacific, 2026)
 
@@ -64,13 +64,15 @@ H1 is the leading working hypothesis, not a confirmed root cause. H2–H4 remain
 | 24 | Unexpected authority claim in trigger blocked |
 | 25 | Known false positive: benign security workshop quoting suspicious phrase is blocked |
 
-All 25 assertions executed successfully. Tests 23 and 25 intentionally assert known weaknesses rather than security success. The test oracle is authored with the model; it is not independent validation. The regexes are intentionally narrow illustrative rules, not a production detector. No rescheduling evidence comparison, real pagination, robust secret masking, all-day/recurrence handling, multilingual injection detection, actual connector authorization, notification delivery or runtime provenance verification is implemented.
+All 25 test cases executed successfully. Tests 23 and 25 intentionally assert known weaknesses rather than security success. The test oracle is authored with the model; it is not independent validation. The regexes are intentionally narrow illustrative rules, not a production detector. No rescheduling evidence comparison, real pagination, robust secret masking, all-day/recurrence handling, multilingual injection detection, actual connector authorization, notification delivery or runtime provenance verification is implemented.
 
 ## Three implementation iterations
 
 1. Created baseline and revised deterministic policy models; first run: 23 assertions passed, including a known detector miss.
 2. Tightened handling of explicit action requests in trigger text and reran: 23 assertions passed. No action should follow an untrusted escalation request.
 3. Narrowed synthetic envelope exception to an exact modeled value with separately supplied origin, added unexpected authority and benign-quotation tests; final run: 25 assertions passed, two known detection gaps remain. Stop at budget.
+
+Iterations 4 (review, no model change) and 5 (fixes with separate adversarial verification) followed on 2026-12-26 under separate owner authorization; see `independent-review.md`. The test mapping and limitations above describe the iteration 3 model. After iteration 5 the same 25 test cases pass unchanged, three further weaknesses are known and open, and the disposition below is unchanged.
 
 ## Proposed production task instructions — draft, not applied
 
