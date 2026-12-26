@@ -2,8 +2,8 @@
 
 **Author:** Ivan Rozenblad
 **Type:** Tooling lab — installation & environment validation
-**Environment (validated run):** Ubuntu 24.04.5 LTS (x86_64) cloud lab container; OpenJDK 21.0.13.1
-**Status:** ✅ Validated on Linux, evidence captured 2026-12-26 — macOS re-run pending
+**Environments (validated runs):** Ubuntu 24.04.5 LTS (x86_64) cloud lab container with OpenJDK 21.0.13.1; macOS 27.3 (arm64) with Homebrew OpenJDK 27.0.1.1
+**Status:** ✅ Validated on Linux and macOS, 2026-12-26
 
 ---
 
@@ -24,12 +24,12 @@ Python-to-Java interop smoke test to prove the language bridge is live. A short
 troubleshooting section captures the failure modes I accounted for; the full issue log
 lives in [`./artifacts/troubleshooting-notes.md`](./artifacts/troubleshooting-notes.md).
 
-> **Evidence scope:** every command and output shown under [Validation](#validation) comes
-> from one real run on the Linux host named above, recorded in
-> [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt). The same
-> steps have **not** yet been re-run on my macOS workstation; where behaviour is
-> platform-specific (Windows launcher, Windows console encoding) I say so and have not
-> tested it.
+> **Evidence scope:** the commands and outputs shown under [Validation](#validation) come
+> from the Linux run, recorded in
+> [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt). I then
+> repeated the same steps on my macOS workstation; those results and the differences are in
+> [macOS re-run](#macos-re-run). Windows-specific behaviour (launcher, console encoding) is
+> stated from documentation and has not been tested.
 
 > **Note on the language version:** Jython 2.7.x implements **Python 2.7 only** — there is
 > no released Python 3 (Jython 3.x) line as of 2.7.4. Python 2.7 (the language) is no longer
@@ -297,6 +297,61 @@ ok
 | 5 | Script execution | `jython test.py` and `java -jar jython-standalone-2.7.4.jar test.py` | `Hello from Jython` / `ok` from both | ✅ Pass |
 
 Full transcript: [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt).
+
+---
+
+## macOS re-run
+
+I repeated the lab on my workstation with the install directed at `$HOME/jython2.7.4`, so it
+needed no elevated privileges.
+
+| Item | Result on macOS |
+|---|---|
+| Host | macOS 27.3 (build 26C62), `arm64` |
+| Java | `openjdk version "27.0.1.1" 2026-11-17`, OpenJDK 64-Bit Server VM Homebrew |
+| Artifact integrity | SHA-256 of both JARs matched the values in [Prerequisites](#prerequisites) (`shasum -a 256 -c`: both `OK`) |
+| Silent install | Completed; pip 19.1 and setuptools 41.0.1 provisioned |
+| 1. `jython --version` | `Jython 2.7.4`; stdout empty (`wc -c` printed `0`), so the stderr behaviour is the same |
+| 2. Banner | `Jython 2.7.4 (tags/v2.7.4:3f256f4a7, Aug 18 2024, 10:30:53)` / `[OpenJDK 64-Bit Server VM (Homebrew)] on java27.0.1.1` |
+| 3. `sys` module | Same `sys.version`; `sys.platform` is `PyShadowString('java27.0.1.1', 'darwin')` |
+| 4. Java interop | `Hola` printed; `System.getProperty("java.version")` returned `u'27.0.1.1'` |
+| 5. Script | `Hello from Jython` / `ok` from both the launcher and the standalone JAR |
+
+All five checks passed. Two things differed from the Linux run:
+
+**1. Java 27 prints warnings that Java 21 did not.** Each interpreter start emits:
+
+```
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.kenai.jffi.internal.StubLoader in an unnamed module (…/jython.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+```
+
+and the installer's pip step additionally emits:
+
+```
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.python.netty.util.internal.PlatformDependent0$3 (…/jython.jar)
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+```
+
+Both come from libraries bundled inside Jython 2.7.4 (jffi and a shaded Netty), not from my
+code, and nothing failed. They are a forward-compatibility signal: the JVM states that a
+future release will block the first by default and remove the second, at which point this
+Jython release may stop working on the newest JDKs without extra flags. The launcher passes
+JVM options through with a `-J` prefix, so the documented remedy for the first warning is
+`jython -J--enable-native-access=ALL-UNNAMED`. I confirmed on this Mac that with that option
+the four native-access warning lines no longer appear on Java 27.
+
+**2. I reproduced the `Unable to access jarfile` error.** I ran the installer after changing
+back to my home directory, so the relative filename no longer resolved. My first reaction
+was to retry with `sudo`, which failed identically — the problem was the path, not
+permissions. Returning to the download directory fixed it. The lesson I am keeping: read the
+error before escalating privilege; `sudo` was never the right tool for a file-not-found.
+
+macOS screenshots are not included yet: my Terminal window is translucent, and the captures
+show unrelated folders behind it.
 
 ---
 
