@@ -2,8 +2,8 @@
 
 **Author:** Ivan Rozenblad
 **Type:** Tooling lab — installation & environment validation
-**Environment:** macOS; Java 8+ JDK/JRE on `PATH`
-**Status:** ✅ Writeup complete — screenshots pending
+**Environment (validated run):** Ubuntu 24.04.5 LTS (x86_64) cloud lab container; OpenJDK 21.0.13.1
+**Status:** ✅ Validated on Linux, evidence captured 2026-12-26 — macOS re-run pending
 
 ---
 
@@ -23,6 +23,13 @@ to, checking the version programmatically through the `sys` module, and running 
 Python-to-Java interop smoke test to prove the language bridge is live. A short
 troubleshooting section captures the failure modes I accounted for; the full issue log
 lives in [`./artifacts/troubleshooting-notes.md`](./artifacts/troubleshooting-notes.md).
+
+> **Evidence scope:** every command and output shown under [Validation](#validation) comes
+> from one real run on the Linux host named above, recorded in
+> [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt). The same
+> steps have **not** yet been re-run on my macOS workstation; where behaviour is
+> platform-specific (Windows launcher, Windows console encoding) I say so and have not
+> tested it.
 
 > **Note on the language version:** Jython 2.7.x implements **Python 2.7 only** — there is
 > no released Python 3 (Jython 3.x) line as of 2.7.4. Python 2.7 (the language) is no longer
@@ -48,7 +55,7 @@ lives in [`./artifacts/troubleshooting-notes.md`](./artifacts/troubleshooting-no
 
 | Requirement | Detail |
 |---|---|
-| **Java runtime** | Jython 2.7.4 requires **Java 8 as the minimum** and is tested against Java 8 and Java 11. A JRE is sufficient to *run* Jython; a JDK is only needed to compile/build. |
+| **Java runtime** | Jython 2.7.4 requires **Java 8 as the minimum**: its classes are compiled to bytecode major version 52 and the JAR manifest records `jdk-target-version: 1.8`. This lab ran it on OpenJDK 21. A JRE is sufficient to *run* Jython; a JDK is only needed to compile/build. |
 | **`java` on `PATH`** | The launcher relies on a Java runtime being resolvable. Confirm with `java -version` before starting. |
 | **Distribution artifact** | Jython is delivered as JARs from **Maven Central** (group `org.python`) — the **installer JAR** (`jython-installer-2.7.4.jar`) or the **standalone JAR** (`jython-standalone-2.7.4.jar`). It is **not** installed via `pip` or an OS package manager. |
 
@@ -59,8 +66,27 @@ java -version
 ```
 
 If `java` is not found, or reports a version older than 8, resolve that before continuing
-(see [Troubleshooting](#troubleshooting)). Jython 2.7.4 also includes Java 21 compatibility
-fixes and ships its JARs as automatic modules for use in modular (JPMS) builds.
+(see [Troubleshooting](#troubleshooting)). Per the `NEWS` file shipped with 2.7.4, the release
+fixes `from java import *` on Java 21 (GH-304) and gives its JARs automatic module names for
+use in modular (JPMS) builds (GH-325).
+
+### Verify the download before running it
+
+The installer is executable code, so I check it against the checksum Maven Central publishes
+alongside each artifact (`<artifact>.jar.sha1`) before launching it:
+
+```bash
+sha1sum jython-installer-2.7.4.jar        # macOS: shasum -a 1 jython-installer-2.7.4.jar
+```
+
+| Artifact | SHA-1 (matches the value published on Maven Central) | SHA-256 (computed locally) |
+|---|---|---|
+| `jython-installer-2.7.4.jar` | `c1c0f7fbaa3e47d1207b67d986689c4510da26ac` | `6001f0741ed5f4a474e5c5861bcccf38dc65819e25d46a258cbc0278394a070b` |
+| `jython-standalone-2.7.4.jar` | `df61c8c28ce458bc84d92a12aaaf20b15dbc55db` | `1fba1769effcc8b19f5e10436bc8274a158ce988559f257927c24c73bb137f3c` |
+
+SHA-1 is what the repository publishes and is adequate for detecting a corrupt download; it
+is not a strong defence against a deliberately substituted file. Maven Central also publishes
+a detached PGP signature (`.asc`) for each artifact, which I did not verify in this run.
 
 ---
 
@@ -71,7 +97,8 @@ Jython offers two delivery models. I document both; either produces a working in
 ### Option A — Installer JAR (installs Jython as a local application)
 
 The installer is launched with `java -jar`. With no flags it opens a **GUI installer** on
-desktop systems (or a console installer on headless systems):
+desktop systems. On a headless host it falls back to the console installer, which I
+confirmed here (no display available):
 
 ```bash
 java -jar jython-installer-2.7.4.jar
@@ -97,14 +124,26 @@ Installer flags:
 | `-c`, `--console` | Text-based interactive install (headless-friendly) |
 | `-s`, `--silent` | Non-interactive install (**requires** `-d`) |
 | `-d`, `--directory <dir>` | Target install directory |
-| `-t`, `--type <type>` | `standard` (core+mod+demo+doc), `minimum` (core only), `all` (everything incl. src), or `standalone` (single executable `jython.jar`) |
-| `--help` | List all options |
+| `-t`, `--type <type>` | `standard` (core, mod, demo, doc, ensurepip — the default), `minimum` (core only), `all` (everything incl. src), or `standalone` (single executable `jython.jar`) |
+| `-i`, `--include <parts>` / `-e`, `--exclude <parts>` | Fine-grained control over `mod`, `demo`, `doc`, `src`, `ensurepip` (excludes override includes) |
+| `-v`, `--verbose` | More output during installation |
+| `-h`, `--help`, `-?` | List all options |
 
-As its final step, the installer runs `jython -m ensurepip` to provision **pip** and
-**setuptools** by default — this is for installing Python packages *into* Jython, not for
-installing Jython itself. After install, the interpreter is launched via the generated
-launcher in the install's `bin` directory: `bin/jython` on Unix-like systems, and
-`jython.bat` plus a native `bin/jython.exe` on Windows.
+This table is taken from the installer's own `--help` output for 2.7.4. That release has **no**
+option for pinning a specific Java runtime into the launcher; the launcher finds Java through
+`JAVA_HOME` or `PATH`.
+
+> **Observed defect:** on OpenJDK 21 the `-t standalone` install type failed for me with
+> `java.util.zip.ZipException: duplicate entry: META-INF/LICENSE.txt` and left an unusable
+> `jython.jar`. For a single-file Jython I use the published standalone JAR (Option B) instead.
+
+As its final step, the `standard` install provisions **pip** and **setuptools** (this run
+installed pip 19.1 and setuptools 41.0.1) — this is for installing Python packages *into*
+Jython, not for installing Jython itself. Those versions are years old and Python 2.7-only,
+so I treat the bundled pip as lab-only tooling. After install, the interpreter is launched
+via the launcher in the install's `bin` directory: `bin/jython` (a shell script) on Unix-like
+systems. The installer JAR also carries a native `bin/jython.exe` for Windows, which I have
+not run.
 
 ### Option B — Standalone JAR (no install step)
 
@@ -121,8 +160,8 @@ java -jar jython-standalone-2.7.4.jar script.py
 
 > **Which to choose:** I used the installer JAR when I wanted a persistent install with a
 > `bin/jython` launcher and bundled pip; I used the standalone JAR for quick, disposable
-> runs and for classpath embedding. The standalone JAR avoids cache setup, so it starts
-> faster at some cost to Java class-call performance.
+> runs and for classpath embedding. Both ran the same test script with identical output in
+> this lab.
 
 ### A note on the runtime "registry"
 
@@ -147,12 +186,21 @@ call. If the standalone JAR was used instead of the installer, substitute
 jython --version
 ```
 
-Expected output (note: like CPython 2.7's launcher, the version string is written to
-**stderr**, and the exact string reflects the installed release):
+Actual output:
 
 ```
 Jython 2.7.4
 ```
+
+Like CPython 2.7, Jython writes this string to **stderr**, not stdout. I confirmed it by
+discarding stderr and counting what was left on stdout — zero bytes:
+
+```bash
+jython --version 2>/dev/null | wc -c      # prints 0
+```
+
+This matters in scripts: `VERSION=$(jython --version)` captures nothing unless stderr is
+redirected (`2>&1`).
 
 ### 2. REPL startup banner
 
@@ -164,12 +212,12 @@ initialized:
 jython
 ```
 
-Expected banner (representative — the bracketed VM name and trailing `on java…` reflect the
-JRE actually in use on the host):
+Actual banner from this run (the bracketed VM name and trailing `on java…` reflect the JRE
+in use, so they will differ on another host):
 
 ```pycon
 Jython 2.7.4 (tags/v2.7.4:3f256f4a7, Aug 18 2024, 10:30:53)
-[Java HotSpot(TM) 64-Bit Server VM (Oracle Corporation)] on java...
+[OpenJDK 64-Bit Server VM (Ubuntu)] on java21.0.13.1
 Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
@@ -182,10 +230,15 @@ The same version string is available programmatically, and `sys.platform` return
 ```pycon
 >>> import sys
 >>> print(sys.version)
-2.7.4 ...
+2.7.4 (tags/v2.7.4:3f256f4a7, Aug 18 2024, 10:30:53)
+[OpenJDK 64-Bit Server VM (Ubuntu)]
 >>> sys.platform
-'java...'
+PyShadowString('java21.0.13.1', 'linux2')
 ```
+
+`sys.platform` is not a plain string in Jython 2.7: it is a `PyShadowString` that reads as
+`java<version>` but also compares equal to the host platform name (`linux2` here), so that
+CPython-oriented code checking `sys.platform` still behaves sensibly.
 
 The standard-library `platform` module is also present in Jython's `Lib`;
 `platform.java_ver()` reports the JVM version, vendor, and OS.
@@ -205,8 +258,8 @@ Hola
 To inspect the live JVM configuration, read Java system properties directly:
 
 ```pycon
->>> from java.lang import System
->>> props = System.getProperties()   # e.g. java.version, java.home, os.name
+>>> System.getProperty("java.version")
+u'21.0.13.1'
 ```
 
 ### 5. Run a script end-to-end
@@ -226,7 +279,7 @@ jython test.py
 java -jar jython-standalone-2.7.4.jar test.py
 ```
 
-Expected output:
+Actual output — identical from the installed launcher and from the standalone JAR:
 
 ```
 Hello from Jython
@@ -235,13 +288,15 @@ ok
 
 ### Validation results
 
-| # | Check | Command | Expected result |
-|---|---|---|---|
-| 1 | Interpreter version | `jython --version` | `Jython 2.7.4` (printed to stderr) |
-| 2 | Startup banner | `jython` | Banner naming Jython 2.7.4 **and** the running JVM (`… on java…`) |
-| 3 | Version via `sys` | `import sys; print(sys.version)` | Same version info; `sys.platform` is `java…` |
-| 4 | Java interop | `from java.lang import System; System.out.println("Hola")` | Prints `Hola`, no traceback |
-| 5 | Script execution | `jython test.py` | Prints the script's output (`Hello from Jython` / `ok`) |
+| # | Check | Command | Observed result | Status |
+|---|---|---|---|---|
+| 1 | Interpreter version | `jython --version` | `Jython 2.7.4` on stderr; stdout empty | ✅ Pass |
+| 2 | Startup banner | `jython` | Banner names Jython 2.7.4 and `OpenJDK 64-Bit Server VM … on java21.0.13.1` | ✅ Pass |
+| 3 | Version via `sys` | `import sys; print(sys.version)` | `2.7.4 (tags/v2.7.4:3f256f4a7, …)`; `sys.platform` reads `java21.0.13.1` | ✅ Pass |
+| 4 | Java interop | `from java.lang import System; System.out.println("Hola")` | Prints `Hola`, no traceback | ✅ Pass |
+| 5 | Script execution | `jython test.py` and `java -jar jython-standalone-2.7.4.jar test.py` | `Hello from Jython` / `ok` from both | ✅ Pass |
+
+Full transcript: [`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt).
 
 ---
 
@@ -256,19 +311,37 @@ Common install/launch failures and their fixes are documented separately in
   directory and pass the exact filename.
 - **`java.lang.UnsupportedClassVersionError`** — the `java` on `PATH` is older than the
   Java 8 minimum; point `JAVA_HOME`/`PATH` at a new-enough runtime.
-- **`NoClassDefFoundError` launching the installer** — typically a corrupt/incomplete
-  installer download or a broken `java`; re-download and verify the `java` being invoked.
-- **GUI installer fails over SSH / headless** — use `--console` (`-c`) or silent mode.
-- **Windows console encoding** — `chcp 65001` helps stdout but not argv/filenames.
+- **`NoClassDefFoundError` launching the installer** — reported upstream in
+  [jython/jython#191](https://github.com/jython/jython/issues/191) (open, no confirmed root
+  cause); verify the JAR checksum and the `java` being invoked.
+- **Installer crashes with `NullPointerException` when headless and non-interactive** — the
+  console fallback has no input to read; use silent mode (`-s -d <dir>`).
+- **`-t standalone` fails with `duplicate entry: META-INF/LICENSE.txt`** (seen on OpenJDK 21)
+  — use the published standalone JAR.
+- **Windows console encoding** — not tested in this lab; see the notes file.
 
 ---
 
 ## Screenshots
 
-Screenshots for this lab are pending. The three planned captures:
+Evidence is stored in [`screenshots/`](./screenshots/). These images are rendered from the
+recorded terminal session in
+[`./artifacts/validation-transcript.txt`](./artifacts/validation-transcript.txt), not
+photographs of a desktop window; the text in them is the unmodified command output.
 
-| File | Shows |
-|---|---|
+**Java runtime, artifact checksum, silent install, and `jython --version`**
+
+![java -version output, installer checksum, silent install and jython --version](./screenshots/java-version.png)
+
+**REPL startup banner, `sys.version`, and the `java.lang.System` interop smoke test**
+
+![Jython REPL startup banner, sys.version and Java interop](./screenshots/jython-startup.png)
+
+**Script execution through the installed launcher and the standalone JAR**
+
+![test.py run through the jython launcher and the standalone JAR](./screenshots/validation-tests.png)
+
+---|---|
 | `java-version.png` | Output of `java -version`, confirming a Java 8+ runtime on `PATH` |
 | `jython-startup.png` | The Jython REPL startup banner naming both the Jython and JVM versions |
 | `validation-tests.png` | The `sys.version` check and the `java.lang.System` interop smoke test |
