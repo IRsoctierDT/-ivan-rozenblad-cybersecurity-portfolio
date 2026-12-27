@@ -2,3 +2,11 @@
 
 .DS_Store
 *.bak
+
+# Python
+__pycache__/
+*.pyc
+
+# EICAR lab: generated samples are never committed
+malware-analysis/eicar-analysis-lab/work/
+eicar*.com
