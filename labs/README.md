@@ -10,3 +10,4 @@ self-contained folder with its own `README.md`, and (where relevant) `screenshot
 | [linux-permissions-lab](./linux-permissions-lab/) | Linux file permissions & least privilege with `chmod` | ✅ Validated — access tested from three accounts |
 | [jython-installation-validation](./jython-installation-validation/) | Jython (Python on the JVM) install & environment validation | ✅ Validated on Linux and macOS |
 | [AI-SEC-001-lab](./AI-SEC-001-lab/) | Offline policy model for a suspected prompt-injection / availability incident in a scheduled AI agent | ⚠️ Reproducible; reviewed and revised with adversarial verification; 3 weaknesses open; security acceptance pending |
+| [eicar-analysis-lab](../malware-analysis/eicar-analysis-lab/) | Malware-analysis pipeline on the harmless EICAR test file: emulation, tested YARA and Sigma rules (lives under `malware-analysis/`) | ✅ Validated on Linux — macOS re-run pending |
