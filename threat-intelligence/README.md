@@ -19,6 +19,10 @@ defense.
   three YARA rules and one Sigma rule derived from a full analysis of the harmless EICAR
   test file, with an ATT&CK mapping and a labelled test corpus. Includes a documented
   difference in how ClamAV and YARA evaluate the same rule file.
+- **[Dropper Simulation Lab — detection content](../malware-analysis/dropper-simulation-lab/)** —
+  four Sigma rules for download-and-execute, base64-decoded commands and staging in
+  temporary directories, tested against a harmless sample, benign look-alikes and evasion
+  variants. ATT&CK tags verified against MITRE's dataset (version 20.2).
 
 ## Next
 
