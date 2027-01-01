@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ivan Rozenblad — Cybersecurity Portfolio</title>
   <meta name="description" content="Security engineering at the AI × defense boundary: IANUA SOC automation, MCP posture scanning (ianua-broker on PyPI), zero-trust agent identity, EAODS governance, and hands-on lab artifacts.">
-  <link rel="canonical" href="https://irsoctierdt.github.io/-ivan-rozenblad-cybersecurity-portfolio/">
+  <link rel="canonical" href="https://irsoctierdt.github.io/ivan-rozenblad-cybersecurity-portfolio/">
   <meta property="og:title" content="Ivan Rozenblad — Cybersecurity Portfolio">
   <meta property="og:description" content="Built, shipped, and documented defensive security work — SOC automation, AI-agent security, risk &amp; IR artifacts.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://irsoctierdt.github.io/-ivan-rozenblad-cybersecurity-portfolio/">
+  <meta property="og:url" content="https://irsoctierdt.github.io/ivan-rozenblad-cybersecurity-portfolio/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,6 +28,7 @@
       <nav aria-label="Primary">
         <ul class="nav-links">
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#security-labs">Security Labs</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#credentials">Credentials</a></li>
@@ -158,6 +159,73 @@
       </div>
     </section>
 
+    <section class="section wrap" id="security-labs" aria-labelledby="labs-heading">
+      <div class="labs-heading">
+        <div>
+          <h2 id="labs-heading">Security Labs</h2>
+          <p class="sub">I used 42 public sources to trace detection, containment, remediation and recovery across seven 2026 breaches.</p>
+        </div>
+        <a class="btn btn-primary report-link" href="case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M14 3H5v18h14V8z M14 3v5h5 M9 12h6 M9 16h6"/>
+          </svg>
+          Full report <span>PDF · 20 pages</span>
+        </a>
+      </div>
+      <div class="grid lab-grid">
+        <article class="card lab-feature">
+          <div>
+            <p class="lab-topic">01 &nbsp; / &nbsp; Software supply chain</p>
+            <h3>1Password</h3>
+            <p>A fake job interview led to a stolen GitHub token. I traced how unreviewed code reached production and why the 24-minute rollback measured only part of the response.</p>
+          </div>
+          <a class="lab-link" href="case-studies/1password-2026/" aria-label="Read case study · 1Password">Read case study</a>
+          <ol class="lab-timeline" aria-label="1Password incident milestones in 2026">
+            <li><time datetime="2026-11-14">Nov 14</time>Fraudulent coding exercise</li>
+            <li><time datetime="2026-11-17">Nov 17</time>Private source code copied</li>
+            <li><time datetime="2026-11-19">Nov 19</time>Malicious release rolled back</li>
+            <li><time datetime="2026-12-17">Dec 17</time>Root cause report published</li>
+          </ol>
+        </article>
+        <article class="card">
+          <p class="lab-topic">02 &nbsp; / &nbsp; Data exposure</p>
+          <h3>DoorDash</h3>
+          <p>A third party counted 273.9 million email addresses. I compared that figure with DoorDash’s notices to see what we can establish about the people affected.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/doordash/" aria-label="Read case study · DoorDash">Read case study</a>
+        </article>
+        <article class="card">
+          <p class="lab-topic">03 &nbsp; / &nbsp; Account security</p>
+          <h3>Vagaro</h3>
+          <p>Vagaro stopped access the day it detected the breach. It took another 45 days to establish that the intruder had also taken the password decryption key.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/vagaro/" aria-label="Read case study · Vagaro">Read case study</a>
+        </article>
+        <article class="card">
+          <p class="lab-topic">04 &nbsp; / &nbsp; Voice phishing</p>
+          <h3>Abbott Cancer Diagnostics</h3>
+          <p>Abbott discovered unauthorized access in July. I followed the review of personal and health records through the first individual notices in December.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/abbott/" aria-label="Read case study · Abbott Cancer Diagnostics">Read case study</a>
+        </article>
+        <article class="card">
+          <p class="lab-topic">05 &nbsp; / &nbsp; Payroll data</p>
+          <h3>Deloitte</h3>
+          <p>Two discovery dates appear in state filings. Deloitte’s letters explain when the firm spotted the intrusion and when it identified the risk to employees.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/deloitte/" aria-label="Read case study · Deloitte">Read case study</a>
+        </article>
+        <article class="card">
+          <p class="lab-topic">06 &nbsp; / &nbsp; Impersonation</p>
+          <h3>Kirkland &amp; Ellis</h3>
+          <p>An impostor gained access to network files. California and Massachusetts records show what the firm reported and leave the detection date open.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/kirkland-ellis/" aria-label="Read case study · Kirkland &amp; Ellis">Read case study</a>
+        </article>
+        <article class="card">
+          <p class="lab-topic">07 &nbsp; / &nbsp; Service recovery</p>
+          <h3>Cegedim Outsourcing</h3>
+          <p>Old support tickets exposed sensitive data. An affected lab network documented how Cegedim isolated servers, reset credentials and restored the portal.</p>
+          <a class="lab-link" href="case-studies/2026-breach-investigations/cegedim/" aria-label="Read case study · Cegedim Outsourcing">Read case study</a>
+        </article>
+      </div>
+    </section>
+
     <section class="section wrap" id="about">
       <h2>About</h2>
       <p class="sub">Emeryville / San Francisco Bay Area · open to Security Engineer, Detection/SOC, and AI Security roles · consulting welcome.</p>
@@ -235,7 +303,7 @@
         <article class="card artifact"><a href="incident-response/"><h3>Incident response</h3><p>Traffic analysis IR reports (PDF/DOCX) and DNS/ICMP case notes.</p></a></article>
         <article class="card artifact"><a href="network-security/"><h3>Network security</h3><p>Hardening notes, analysis writeup, capture evidence.</p></a></article>
         <article class="card artifact"><a href="risk-assessment/"><h3>Risk assessment</h3><p>NIST-aligned assessments, audit scope, Botium Toys case.</p></a></article>
-        <article class="card artifact"><a href="labs/"><h3>Labs</h3><p>Linux permissions, secure query, Jython validation exercises.</p></a></article>
+        <article class="card artifact"><a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/labs"><h3>Hands-on labs</h3><p>Linux permissions, secure query, Jython validation exercises.</p></a></article>
         <article class="card artifact"><a href="security-automation/"><h3>Security automation</h3><p>Automation notes and tooling experiments.</p></a></article>
         <article class="card artifact"><a href="threat-intelligence/"><h3>Threat intelligence</h3><p>Intel collection and analysis workspace.</p></a></article>
       </div>

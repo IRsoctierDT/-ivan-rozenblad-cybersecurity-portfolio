@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abbott Cancer Diagnostics · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="Abbott Cancer Diagnostics — From a voice phishing incident to patient notification. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 04 · Health information and social engineering</p>
+      <h1>Abbott Cancer Diagnostics</h1>
+      <p class="study-title">From a voice phishing incident to patient notification</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>Abbott dates unauthorized access in Cancer Diagnostics, formerly Exact Sciences, to about June 19. It discovered access on July 8 and later identified voice phishing. Filing indexes report <strong>14,458,982</strong> people overall, including <strong>1,315,174</strong> Texans. The overall figure remains unconfirmed by Abbott in the disclosures reviewed. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/">A8</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>Which dates establish discovery, public disclosure and individual notice, and what can be concluded about containment?</p>
+<p>I compared Abbott’s three updates and the California notice with Texas filing indexes. Oregon’s initial entry displays 1 and warns that later corrections may be missing. Washington identifies 197,346 residents. I kept these early records separate from the later overall estimate. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Personal and medical information.</strong> The sample letter identifies names and Social Security numbers. Additional fields varied by person and could include contact details, birth dates, financial or tax information, insurance and claims records, diagnoses and treatment details. (<a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</p>
+<p><strong>Business scope.</strong> Abbott described legacy Exact Sciences systems as separate from its other businesses. It reported no impact on other Abbott systems, manufacturing, lab operations, product availability or patient service. That operational statement leaves the confidentiality loss in scope. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jun 19</td>
+<td>Approximate start</td>
+<td>The sample letter dates unauthorized access to around June 19. California and Texas list this date. (<a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634188">A7</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>)</td>
+</tr>
+<tr class="even">
+<td>Jul 8</td>
+<td>Detection</td>
+<td>Abbott Cancer Diagnostics discovered the access. The Texas, Oregon and Washington entries share this discovery date. (<a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</td>
+</tr>
+<tr class="odd">
+<td>Jul 16</td>
+<td>Disclosure</td>
+<td>Abbott issued its initial public statement on the incident. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>)</td>
+</tr>
+<tr class="even">
+<td>Jul 17</td>
+<td>Filing field</td>
+<td>Texas lists July 17 as the breach end. The field gives no details of a successful containment action. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>)</td>
+</tr>
+<tr class="odd">
+<td>Aug 5</td>
+<td>Scope update</td>
+<td>Abbott identified voice phishing and personal or health data. Washington recorded the incident August 5 and Oregon August 6. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</td>
+</tr>
+<tr class="even">
+<td>Nov 23</td>
+<td>Data review</td>
+<td>Abbott completed manual and automated reviews of the information and people affected. (<a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 11</td>
+<td>Notification</td>
+<td>Abbott announced individual notifications. California lists the filing that day. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 15</td>
+<td>Texas posting</td>
+<td>The Texas posting lists 1,315,174 Texans. The 14,458,982 overall figure comes from filing indexes. (<a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/">A8</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 17</td>
+<td>Count review</td>
+<td>SecurityWeek reported the same overall figure from three filing trackers and said it could not independently verify it. (<a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/">A8</a>, <a href="https://breachtally.com/totals">A0</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>Abbott identified unauthorized access July 8. Its August update identified voice phishing and distinguished the incident from an encryption malware event. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</td>
+<td>The initiating alert and the steps from a phone call to system access remain unknown.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>The individual letter says containment began immediately on July 8. Abbott engaged external specialists and notified law enforcement. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9</a>)</td>
+<td>Abbott gives no isolation method or verified cutoff. The July 17 end date in the Texas index does not establish when containment succeeded.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>Abbott described continuing system monitoring after containment and further investigation. (<a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</td>
+<td>The available record supplies no removal log, revoked-session inventory or independent check for continued access.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>Abbott said it implemented additional security measures and offered 24 months of Kroll identity monitoring and restoration support. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</td>
+<td>The company did not specify the new safeguards or how staff verify requests made by telephone.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>Abbott reported continuity of operations and began notifying individuals after the data review. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>)</td>
+<td>No downtime-based recovery interval can be derived. No final validation of technical recovery was available.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p>Approximate start to discovery was <strong>19 days</strong>. Public disclosure followed <strong>8 days</strong> after discovery. Individual notices began <strong>156 days</strong> after discovery, including <strong>18 days</strong> after the review ended. These intervals measure different parts of the response. (<a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5</a>, <a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</p>
+<section id="state-filing-comparison-from-breachledger" class="level3">
+<h3>State filing comparison from BreachLedger</h3>
+<div class="filings" role="region" aria-label="State filing comparison" tabindex="0">
+<table>
+<thead>
+<tr class="header">
+<th scope="col">State</th>
+<th scope="col">Start</th>
+<th scope="col">Discovery</th>
+<th scope="col">Reported</th>
+<th scope="col">Overall</th>
+<th scope="col">In state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WA</td>
+<td>—</td>
+<td>Jul 8</td>
+<td>Aug 5</td>
+<td>—</td>
+<td>197,346</td>
+</tr>
+<tr class="even">
+<td>OR</td>
+<td>Jul 8</td>
+<td>Jul 8</td>
+<td>Aug 6</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>CA</td>
+<td>Jun 19</td>
+<td>—</td>
+<td>Dec 11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TX</td>
+<td>Jun 19</td>
+<td>Jul 8</td>
+<td>Dec 15</td>
+<td>14,458,982</td>
+<td>1,315,174</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A dash indicates a blank field. The <a href="../evidence/filings.csv">selected filing rows</a> retain the original identifiers and end dates. Repeated overall counts describe the same reported population. Texas dates reflect public posting. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2</a>)</p>
+</section>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would reconcile telephone support records with identity changes and sensitive file access. To validate remediation, I would check for independently verified callbacks on high-risk changes and documented exceptions, then compare the final affected-person list with notice delivery records.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1 · BreachLedger · US statutory filings</a></td>
+<td>Filing IDs in the 13-row extract, including TX BR-0005615 and BR-0005616</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2 · BreachLedger · Field definitions</a></td>
+<td>Data Dictionary &amp; Coverage Notes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://justice.oregon.gov/consumer/databreach/">F5 · Oregon Department of Justice · Data Security Breaches</a></td>
+<td>Vagaro, Deloitte LLP and Abbott Cancer Diagnostics rows, including Date Notice Sent</td>
+</tr>
+<tr class="even">
+<td><a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8 · Washington · Data breach notifications</a></td>
+<td>Records 26988 and 26844 in reporting year 2027, both submitted in 2026</td>
+</tr>
+<tr class="odd">
+<td><a href="https://oag.ca.gov/privacy/databreach/list">F9 · California DOJ · Submitted breach notifications</a></td>
+<td>December 11 and 21 rows for Abbott Cancer Diagnostics, Kirkland &amp; Ellis, Deloitte and Vagaro</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.abbott.com/en-us/corpnewsroom/cancer/abbott-statement-on-cyber-incident-in-cancer-diagnostics-business">A5 · Abbott · Cancer Diagnostics incident statement</a></td>
+<td>July 16 statement and August 5 and December 11 updates</td>
+</tr>
+<tr class="odd">
+<td><a href="https://oag.ca.gov/system/files/Exact%20Sciences%20-%20Template%20Notification%20Letter.pdf">A6 · Abbott · Individual notice filed in California</a></td>
+<td>Page 1, What Happened, What Information Was Involved and What We Are Doing</td>
+</tr>
+<tr class="even">
+<td><a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634188">A7 · California DOJ · Abbott breach record</a></td>
+<td>Report sb24-634188, breach date and linked template letter</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/">A8 · SecurityWeek · Abbott’s reported overall count</a></td>
+<td>Paragraphs on Texas and three regulatory data trackers</td>
+</tr>
+<tr class="even">
+<td><a href="https://breachtally.com/notice/tx-ag/BR-0005616">A9 · BreachTally · Texas entry BR-0005616</a></td>
+<td>Texas record, resident count, reported total and breach window</td>
+</tr>
+<tr class="odd">
+<td><a href="https://breachtally.com/totals">A0 · BreachTally · Texas reporting methodology</a></td>
+<td>Where the total comes from</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/abbott">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>

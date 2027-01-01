@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kirkland &amp; Ellis · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="Kirkland &amp; Ellis — What the December 11 notice establishes. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 06 · Impersonation and legal information</p>
+      <h1>Kirkland &amp; Ellis</h1>
+      <p class="study-title">What the December 11 notice establishes</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>An impostor deceived Kirkland &amp; Ellis personnel and accessed some files on the firm’s network. The California record dates the incident to <strong>October 5</strong> and lists <strong>December 11</strong> as the reporting date. The record leaves discovery and the total affected population blank. (<a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>Does the December entry establish when the firm detected the intrusion or how many people were affected?</p>
+<p>I matched the firm’s California sample letter to its California filing, then checked the Massachusetts annual report for local impact. The letter leaves the individualized data field blank. The state record adds detail about Massachusetts residents. (<a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>, <a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>File access.</strong> Reports describe personal information obtained while the firm provided legal services. They do not identify particular clients or establish mass export, access to privileged matters or compromise of every file on the network. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</p>
+<p><strong>Local count.</strong> Massachusetts record 2026-2216 lists six residents and flags Social Security numbers. The firm’s public template leaves the data types blank. It would be inaccurate to generalize the Massachusetts categories or count to the entire incident. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>, <a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oct 5</td>
+<td>Incident</td>
+<td>California gives October 5 as the breach date. The notice describes an impostor misleading personnel and accessing network files. (<a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 11</td>
+<td>Reporting</td>
+<td>California and Massachusetts reported the incident on December 11. Massachusetts lists six residents and marks Social Security numbers as involved. (<a href="https://oag.ca.gov/privacy/databreach/list">F9</a>, <a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>, <a href="https://hacked.com/breaches/statistics/2026-12/">R2</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>The firm described personnel being deceived by an impostor and an investigation into unauthorized access. (<a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+<td>Neither the detection date nor the initial signal is specified. The evidence does not establish a phone call, email or particular support procedure.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>The firm said it secured its systems. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+<td>No timestamp or description identifies which sessions, accounts or systems were restricted.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>The firm reviewed affected documents and confirmed that some contained personal information. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+<td>There is no public inventory here of unauthorized changes, their removal or a test for remaining access.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>The firm said it implemented additional controls and offered 24 months of credit monitoring and identity restoration. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+<td>The control changes are unspecified. An offer of identity protection does not show that the impersonation path was corrected.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>The firm said it was unaware of fraudulent misuse at the time of reporting. (<a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4</a>)</td>
+<td>No monitoring period, service restoration milestone or independent closure assessment is documented.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p>The two California dates are <strong>67 days</strong> apart. That measures incident to filing. Without a discovery date there is no defensible detection interval. Six state residents cannot be used as a national total. (<a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>, <a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>)</p>
+<section id="state-filing-comparison-from-breachledger" class="level3">
+<h3>State filing comparison from BreachLedger</h3>
+<div class="filings" role="region" aria-label="State filing comparison" tabindex="0">
+<table>
+<thead>
+<tr class="header">
+<th scope="col">State</th>
+<th scope="col">Start</th>
+<th scope="col">Discovery</th>
+<th scope="col">Reported</th>
+<th scope="col">Overall</th>
+<th scope="col">In state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CA</td>
+<td>Oct 5</td>
+<td>—</td>
+<td>Dec 11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A dash indicates a blank field. See the <a href="../evidence/filings.csv">selected filing rows</a> for the identifiers and end dates. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2</a>)</p>
+</section>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would reconcile the affected identity’s session history with file access logs and matter permissions, then separate opened files from confirmed exports. I would also check whether sensitive identity changes required independent confirmation through a previously verified channel.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1 · BreachLedger · US statutory filings</a></td>
+<td>Filing IDs in the 13-row extract, including TX BR-0005615 and BR-0005616</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2 · BreachLedger · Field definitions</a></td>
+<td>Data Dictionary &amp; Coverage Notes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://oag.ca.gov/privacy/databreach/list">F9 · California DOJ · Submitted breach notifications</a></td>
+<td>December 11 and 21 rows for Abbott Cancer Diagnostics, Kirkland &amp; Ellis, Deloitte and Vagaro</td>
+</tr>
+<tr class="even">
+<td><a href="https://hacked.com/breaches/statistics/2026-12/">R2 · Hacked.com · December 2026 data breach report</a></td>
+<td>Disclosures by date, December 11, 12 and 18</td>
+</tr>
+<tr class="odd">
+<td><a href="https://oag.ca.gov/ecrime/databreach/reports/sb24-634222">K3 · California DOJ · Kirkland &amp; Ellis breach record</a></td>
+<td>Report sb24-634222, breach date and linked sample</td>
+</tr>
+<tr class="even">
+<td><a href="https://oag.ca.gov/system/files/Sample%20Individual%20Notice%20%2812%2011%2026%29.pdf">K4 · Kirkland &amp; Ellis · Sample individual notice</a></td>
+<td>Page 1, What Happened through What You Can Do</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5 · Massachusetts OCABR · 2026 breach notification report</a></td>
+<td>PDF pages 244–245, records 2026-2216 and 2026-2229</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/kirkland-ellis">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vagaro · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="Vagaro — Why the key file changed the response. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 03 · Credential exposure and identity recovery</p>
+      <h1>Vagaro</h1>
+      <p class="study-title">Why the key file changed the response</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>Vagaro’s notice says the intruder acquired encrypted login passwords and a file containing the key that could decrypt them. Vagaro treated the passwords as readable. As of its December 21 letter, monitoring had found no evidence of decryption, use or other misuse. Delaware and Oregon records each list <strong>16,880,667</strong> affected people. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>When did Vagaro establish that the key was exposed, and which records support the reported population?</p>
+<p>I compared the Washington regulator letter, the individual notice filed in Delaware, Vagaro’s public FAQ and the state records. The individual notice describes a file containing login credentials. The Washington letter explicitly identifies a file containing the decryption key. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">V4</a>, <a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Scope.</strong> Potentially acquired information included names, dates of birth, usernames, email addresses and Vagaro login credentials. The notice excluded payment card numbers, bank account numbers, Social Security numbers and driver’s license numbers. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">V4</a>)</p>
+<p><strong>Count.</strong> A December 25 analysis could not confirm the overall figure. The Delaware and Oregon registers now directly support it. Washington’s 71,910 and Delaware’s 100,788 residents are state counts within the reported population. (<a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-12-vagaro-booking-data-breach/claims.csv">V2</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oct 23</td>
+<td>Detection</td>
+<td>Vagaro identified suspicious network activity. Its investigation placed the unauthorized access on the same day. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 7</td>
+<td>Scope finding</td>
+<td>At the conclusion of its investigation, Vagaro determined the key file had also been obtained. It identified the Washington population. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 18</td>
+<td>Public notice</td>
+<td>Vagaro’s support notice carries a December 18 timestamp. It describes repairs and mandatory two-factor authentication for new logins. (<a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>, <a href="https://hacked.com/breaches/statistics/2026-12/">R2</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 21</td>
+<td>Reporting</td>
+<td>The Washington letter is dated December 21. California, Oregon and Washington index entries carry that date. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 21–30</td>
+<td>Planned notification</td>
+<td>Vagaro scheduled email and text notices in stages because of call center constraints, with substitute notice for people without contact details. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 22</td>
+<td>Reporting</td>
+<td>Delaware’s record repeats Oregon’s total of 16,880,667 people. (<a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>Vagaro saw suspicious network activity on October 23. Its letter says the intruder used AI tools. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>)</td>
+<td>The letter supplies no precise signal, detection time, tool identity or entry mechanism.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>Vagaro said it stopped the access and notified law enforcement. Washington records zero days to identify and contain the event. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</td>
+<td>Zero days means the same calendar day. The register supplies no elapsed minutes or blocking method.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>Vagaro described continued monitoring for misuse. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">V4</a>)</td>
+<td>Published records reviewed here do not establish session invalidation, rotation of the exposed key or forced reset coverage.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>Vagaro reported system repairs and mandatory two-factor authentication for new logins. It urged users to change their Vagaro password and any reused copies. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">V4</a>, <a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>)</td>
+<td>That requirement addresses future logins. It leaves the status of existing sessions, exposed passwords and storage changes unresolved.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>Vagaro reported ongoing monitoring, phased outreach and no evidence of misuse as of its Washington letter. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5</a>)</td>
+<td>A later all-clear, notification delivery counts and independent verification of account recovery were unavailable.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p><strong>45 days</strong> elapsed from detection to the key-file finding and <strong>59 days</strong> to the Washington letter. The December 7 finding does not date the theft of the key. The state records support a single reported total of <strong>16,880,667</strong>. (<a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8</a>)</p>
+<section id="state-filing-comparison-from-breachledger" class="level3">
+<h3>State filing comparison from BreachLedger</h3>
+<div class="filings" role="region" aria-label="State filing comparison" tabindex="0">
+<table>
+<thead>
+<tr class="header">
+<th scope="col">State</th>
+<th scope="col">Start</th>
+<th scope="col">Discovery</th>
+<th scope="col">Reported</th>
+<th scope="col">Overall</th>
+<th scope="col">In state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CA</td>
+<td>Oct 23</td>
+<td>—</td>
+<td>Dec 21</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>OR</td>
+<td>Oct 23</td>
+<td>Oct 23</td>
+<td>Dec 21</td>
+<td>16,880,667</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>WA</td>
+<td>Oct 23</td>
+<td>Oct 23</td>
+<td>Dec 21</td>
+<td>—</td>
+<td>71,910</td>
+</tr>
+<tr class="even">
+<td>DE</td>
+<td>Oct 23</td>
+<td>Oct 23</td>
+<td>Dec 22</td>
+<td>16,880,667</td>
+<td>100,788</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A dash indicates a blank field. See the <a href="../evidence/filings.csv">selected filing rows</a> for the identifiers and end dates. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2</a>)</p>
+</section>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would request records showing the old key’s retirement, a count of affected accounts with new passwords, invalidation of prior sessions, and the share of new logins actually covered by two-factor authentication. Key rotation alone cannot recall copies already taken.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1 · BreachLedger · US statutory filings</a></td>
+<td>Filing IDs in the 13-row extract, including TX BR-0005615 and BR-0005616</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2 · BreachLedger · Field definitions</a></td>
+<td>Data Dictionary &amp; Coverage Notes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://justice.oregon.gov/consumer/databreach/">F5 · Oregon Department of Justice · Data Security Breaches</a></td>
+<td>Vagaro, Deloitte LLP and Abbott Cancer Diagnostics rows, including Date Notice Sent</td>
+</tr>
+<tr class="even">
+<td><a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7 · Delaware Open Data · Data breach notifications</a></td>
+<td>Vagaro, Inc. and Deloitte LLP, December 2026, total_affected and breach_discovered</td>
+</tr>
+<tr class="odd">
+<td><a href="https://data.wa.gov/resource/sb4j-ca4h.json?year=2027">F8 · Washington · Data breach notifications</a></td>
+<td>Records 26988 and 26844 in reporting year 2027, both submitted in 2026</td>
+</tr>
+<tr class="even">
+<td><a href="https://oag.ca.gov/privacy/databreach/list">F9 · California DOJ · Submitted breach notifications</a></td>
+<td>December 11 and 21 rows for Abbott Cancer Diagnostics, Kirkland &amp; Ellis, Deloitte and Vagaro</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/primeobsession/isitahack-dot-com/blob/5bd24944449c52b14bbe6895ab91d567114a3929/README.md">M1 · IsItAHack · Editorial method</a></td>
+<td>Introduction and How it works</td>
+</tr>
+<tr class="even">
+<td><a href="https://hacked.com/breaches/statistics/2026-12/">R2 · Hacked.com · December 2026 data breach report</a></td>
+<td>Disclosures by date, December 11, 12 and 18</td>
+</tr>
+<tr class="odd">
+<td><a href="https://agportal-s3bucket.s3.amazonaws.com/databreach/BreachA44621.pdf">V3 · Vagaro · Washington attorney general letter</a></td>
+<td>Pages 1–2, discovery, key file, monitoring, two-factor authentication and staged notice</td>
+</tr>
+<tr class="even">
+<td><a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Vagaro-Individual-Notice-Template.pdf">V4 · Vagaro · Individual notice filed in Delaware</a></td>
+<td>Page 1, What Happened, What We Are Doing and What You Can Do</td>
+</tr>
+<tr class="odd">
+<td><a href="https://support.vagaro.com/hc/en-us/articles/60114863147419-Security-Notice-What-to-Know-About-a-Recent-Vagaro-Data-Breach">V5 · Vagaro · Security notice and customer FAQ</a></td>
+<td>Opening summary, response steps and password guidance</td>
+</tr>
+<tr class="even">
+<td><a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-12-vagaro-booking-data-breach/claims.csv">V2 · IsItAHack · Vagaro claim checks</a></td>
+<td>c001–c012</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/vagaro">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>

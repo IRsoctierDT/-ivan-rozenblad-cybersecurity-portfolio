@@ -4,7 +4,7 @@ description: >-
   MCP posture scanning, zero-trust agent identity, EAODS governance, and
   hands-on IR / risk / network lab artifacts.
 url: https://irsoctierdt.github.io
-baseurl: "/-ivan-rozenblad-cybersecurity-portfolio"
+baseurl: "/ivan-rozenblad-cybersecurity-portfolio"
 markdown: kramdown
 theme: null
 plugins: []

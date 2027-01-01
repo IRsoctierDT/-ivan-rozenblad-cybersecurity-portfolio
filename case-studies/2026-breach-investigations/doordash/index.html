@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DoorDash · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="DoorDash — What the 273.9 million figure measures. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 02 · Data exposure and incident notification</p>
+      <h1>DoorDash</h1>
+      <p class="study-title">What the 273.9 million figure measures</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>DoorDash reported unauthorized access to contact and delivery information in 2026. The 273.9 million figure comes from Have I Been Pwned (HIBP), which counted unique email addresses in a collection attributed to the incident. A spokesperson reportedly declined to validate that count. The number of people affected remains unresolved. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://haveibeenpwned.com/Breach/DoorDash2026">D7</a>, <a href="https://www.businessinsider.com/doordash-data-breach-ai-hackers-how-to-check-email-2026-12">D8</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>Can the reported activity window establish the date of compromise, and can the address count establish the number of victims?</p>
+<p>I compared the two DoorDash help pages, HIBP’s entry and Business Insider’s exchange with a spokesperson. I checked the conflicting descriptions of the access period in the press coverage. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>, <a href="https://haveibeenpwned.com/Breach/DoorDash2026">D7</a>, <a href="https://www.businessinsider.com/doordash-data-breach-ai-hackers-how-to-check-email-2026-12">D8</a>, <a href="https://github.com/vz-risk/VCDB/issues/24736">D1</a>, <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">D0</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Customers.</strong> Potentially exposed fields included names, phone numbers, email addresses, delivery addresses and drop-off locations. Location details could make a fraudulent delivery message convincing. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>)</p>
+<p><strong>Couriers.</strong> DoorDash described a smaller group of Dashers whose delivery counts, first delivery dates or referral bonus amounts may have been accessed. The company excluded passwords, payment card details, full bank account details and government identification numbers. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oct 22–Nov 25</td>
+<td>Reported activity</td>
+<td>A customer email described this range. Coverage differs on whether it describes probing or access to records throughout the period. (<a href="https://github.com/vz-risk/VCDB/issues/24736">D1</a>, <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">D0</a>)</td>
+</tr>
+<tr class="even">
+<td>November</td>
+<td>Detection</td>
+<td>DoorDash said it discovered unauthorized access during November. The help pages give no day. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 3</td>
+<td>Disclosure</td>
+<td>Public guidance described the response. DoorDash reported direct notices to affected users and a call center. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://strobes.co/blog/top-data-breaches-of-december-2026/">R1</a>, <a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">D0</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 7</td>
+<td>External estimate</td>
+<td>HIBP added a collection described as approximately 273.9 million distinct email addresses. (<a href="https://haveibeenpwned.com/Breach/DoorDash2026">D7</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 8</td>
+<td>Scope update</td>
+<td>Business Insider reported that DoorDash declined to validate HIBP’s figures. (<a href="https://www.businessinsider.com/doordash-data-breach-ai-hackers-how-to-check-email-2026-12">D8</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>DoorDash attributed the activity to intruders using automated AI tools and reported discovery in November. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>)</td>
+<td>No alert, initial access method, affected component or role for those tools was specified.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>DoorDash said it shut down the unauthorized access, began an investigation, engaged outside specialists and contacted police. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>)</td>
+<td>The accounts provide no technical cutoff time. November 25 is the end of the reported activity window.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>The company described closing the access path and patching affected systems. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>)</td>
+<td>No public inventory identifies accounts, tokens or persistence mechanisms removed.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>DoorDash says it closed the vulnerability, patched affected systems and continues to monitor them. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>)</td>
+<td>No patch identifier, weakness, coverage test or date for the change was supplied.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>DoorDash reported direct notifications, dedicated phone support and continued monitoring. It reported no evidence of harm from misuse at that point. (<a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5</a>, <a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6</a>)</td>
+<td>No recovery test, end of monitoring or independently verified end to unauthorized access was available.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p><strong>4 days</strong> elapsed between disclosure and the HIBP entry. HIBP labels the collection as allegedly obtained in the incident. One person can use several addresses, and several people can share one. The figure cannot establish how many people were affected or notified. (<a href="https://haveibeenpwned.com/Breach/DoorDash2026">D7</a>, <a href="https://www.businessinsider.com/doordash-data-breach-ai-hackers-how-to-check-email-2026-12">D8</a>, <a href="https://strobes.co/blog/top-data-breaches-of-december-2026/">R1</a>)</p>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would reconcile the provider’s affected account identifiers against notice deliveries, with separate counts for addresses, accounts and people. I would compare data reads before and after the patch to establish when abnormal access stopped. No leaked contact list is needed for this review.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://strobes.co/blog/top-data-breaches-of-december-2026/">R1 · Strobes · Top data breaches of December 2026</a></td>
+<td>At a glance and individual sections 1–3</td>
+</tr>
+<tr class="even">
+<td><a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident">D5 · DoorDash · Consumer security notice</a></td>
+<td>What you need to know, How we’re responding and account safety questions</td>
+</tr>
+<tr class="odd">
+<td><a href="https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident">D6 · DoorDash · Dasher security notice</a></td>
+<td>What data was accessed and Was my sensitive information accessed</td>
+</tr>
+<tr class="even">
+<td><a href="https://haveibeenpwned.com/Breach/DoorDash2026">D7 · Have I Been Pwned · DoorDash (2026)</a></td>
+<td>Breach Overview and What Happened</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.businessinsider.com/doordash-data-breach-ai-hackers-how-to-check-email-2026-12">D8 · Business Insider · DoorDash breach notification</a></td>
+<td>Spokesperson’s response on HIBP figures and notice criteria</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/vz-risk/VCDB/issues/24736">D1 · VERIS Community Database · Issue 24736</a></td>
+<td>Description quoting CBC and customer email</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/">D0 · BleepingComputer · DoorDash notification coverage</a></td>
+<td>Opening paragraphs on the October 22 to November 25 window</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/doordash">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>
