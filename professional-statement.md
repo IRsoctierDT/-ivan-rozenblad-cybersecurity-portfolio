@@ -97,4 +97,4 @@ Alongside certification study I am working through network security, applied cry
 **Ivan Rozenblad** · Emeryville, CA  
 GitHub: [@IRsoctierDT](https://github.com/IRsoctierDT) · Email: irozenblad@icloud.com  
 Credly: [ivan-rozenblad](https://www.credly.com/users/ivan-rozenblad)  
-Portfolio: https://irsoctierdt.github.io/-ivan-rozenblad-cybersecurity-portfolio/
+Portfolio: https://irsoctierdt.github.io/ivan-rozenblad-cybersecurity-portfolio/

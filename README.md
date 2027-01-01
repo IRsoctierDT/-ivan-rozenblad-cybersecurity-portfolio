@@ -1,6 +1,6 @@
 # Ivan Rozenblad — Cybersecurity Portfolio
 
-**Live site:** https://irsoctierdt.github.io/-ivan-rozenblad-cybersecurity-portfolio/
+**Live site:** https://irsoctierdt.github.io/ivan-rozenblad-cybersecurity-portfolio/
 
 Security engineering portfolio for **Ivan Rozenblad** (Emeryville / SF Bay Area): shipped defensive tooling, AI × security systems, and audit-ready lab artifacts.
 
@@ -25,10 +25,15 @@ Verified badges on [Credly](https://www.credly.com/users/ivan-rozenblad): Google
 
 ## Repository map
 
+- [Security Labs](./case-studies/2026-breach-investigations/README.md) — seven breach investigations and the [full PDF report](./case-studies/2026-breach-investigations/2026-breach-review.pdf)
 - [`index.html`](./index.html) — portfolio site
 - [`professional-statement.md`](./professional-statement.md) — philosophy & direction
 - [`projects/`](./projects/) — project briefs
 - `incident-response/`, `network-security/`, `risk-assessment/`, `labs/`, `security-automation/`, `threat-intelligence/`, `malware-analysis/` — hands-on artifacts
+
+## Updating Security Labs
+
+Edit the case study’s `README.md`, then run `python3 _tools/render_breach_studies.py` from the repository root with Python 3.10+ and Pandoc 3. Commit the generated pages with their sources. Use `--check` to confirm the pages are current. The published site serves plain HTML.
 
 ## Contact
 

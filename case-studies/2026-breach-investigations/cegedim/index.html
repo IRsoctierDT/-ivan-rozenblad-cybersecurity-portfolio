@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cegedim Outsourcing · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="Cegedim Outsourcing — What an affected laboratory network disclosed about recovery. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 07 · Service provider and customer incident response</p>
+      <h1>Cegedim Outsourcing</h1>
+      <p class="study-title">What an affected laboratory network disclosed about recovery</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>Cegedim reported data theft from an Ivanti support application used by some Outsourcing clients. SYNLAB France identified the affected portal as SM managers and dated the download to <strong>December 10</strong>. Its public notice describes how Cegedim contained the incident and restored the platform. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>What did the provider stop and restore, and which records describe the impact on SYNLAB France?</p>
+<p>I translated Cegedim’s statement and SYNLAB France’s notice and compared each date with the December reporting. I kept the provider’s conclusions separate from the affected client’s scope and the later Ivanti cloud investigation. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>, <a href="https://github.com/becoolme/ohshit/blob/e760f72d9a6416d7de97e051b94ff597e6072133/incidents/2026/2026-12-19-ivanti-itsm-integration-credentials.md">C3</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Old support tickets.</strong> SYNLAB says a third party downloaded the portal contents. Names and email addresses appeared most often. Some tickets also held health information, postal addresses and phone numbers. Less frequent fields included location, French Social Security numbers and banking details. The mix varied by person. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>)</p>
+<p><strong>Operational scope.</strong> SYNLAB had stopped using the tool and said its current patient care systems were unaffected. Cegedim excluded its medical, payroll and insurance applications. Sensitive information in old tickets was still exposed. No reliable overall count was established. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dec 10</td>
+<td>Access and response</td>
+<td>SYNLAB dates the portal download and the start of Cegedim’s security measures to December 10. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 12</td>
+<td>Disclosure</td>
+<td>Cegedim reported isolation and containment. Its teams were deploying updates at the time of the attack. (<a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/breaches/statistics/2026-12/">R2</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 15</td>
+<td>Client notification</td>
+<td>SYNLAB’s coordinating body learned about the unauthorized access that had occurred five days earlier. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 29</td>
+<td>Client disclosure</td>
+<td>SYNLAB described the data involved, response and reporting to France’s privacy authority, CNIL. The notice was updated December 30. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</td>
+</tr>
+</tbody>
+</table>
+<section id="which-ivanti-incident" class="level3">
+<h3>Which Ivanti incident?</h3>
+<p>The later Ivanti-hosted investigation dates its first reported suspicious activity in one region to December 17. I found no confirmed link and excluded that service’s shutdown and recovery actions from Cegedim’s response. (<a href="https://github.com/becoolme/ohshit/blob/e760f72d9a6416d7de97e051b94ff597e6072133/incidents/2026/2026-12-19-ivanti-itsm-integration-credentials.md">C3</a>, <a href="https://www.synlab.fr/alertergpddec2026/">C5</a>)</p>
+</section>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>Cegedim says it isolated the system upon detection. SYNLAB dates the security response to December 10. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>)</td>
+<td>The original alert and exact detection time remain unknown. SYNLAB’s December 15 awareness dates the client notification.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>According to SYNLAB, Cegedim isolated the affected servers, cut off the intruder’s access and reset credentials. Cegedim subsequently reported containment. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</td>
+<td>The reports give no minute-by-minute sequence, complete tenant list or time for the last successful unauthorized action.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>SYNLAB describes a return to the platform’s earlier state and says specialists were engaged. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>)</td>
+<td>The sources supply no record of a search for persistence or validation of the restored system’s integrity.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>Cegedim says updates were being deployed when the intrusion occurred. SYNLAB reports stronger monitoring and notification of CNIL within the statutory 72 hours. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</td>
+<td>The precise weakness, patch completion and validation of the fix are unconfirmed. The CNIL filing time is undisclosed.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>SYNLAB says Cegedim restored the platform to its December 8, 20:00 state. Cegedim reported normal customer services. SYNLAB reported no known fraudulent use at publication. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>)</td>
+<td>December 8 identifies the restore point. The completion time, service interruption and impact on intervening ticket changes remain unresolved.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p>Access preceded the provider disclosure by <strong>2 days</strong> and SYNLAB’s notification by <strong>5 days</strong>. The client’s public notice followed access by <strong>19 days</strong>. The restore point predates the incident. The duration of recovery cannot be calculated. (<a href="https://www.synlab.fr/alertergpddec2026/">C5</a>, <a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6</a>, <a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9</a>)</p>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would reconcile changes after the December 8 restore point against ticket logs, validate credential resets and check exports by tenant. I would request evidence that the restored service passed integrity checks and assess whether old tickets still needed to retain sensitive information.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://hacked.com/breaches/statistics/2026-12/">R2 · Hacked.com · December 2026 data breach report</a></td>
+<td>Disclosures by date, December 11, 12 and 18</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.synlab.fr/alertergpddec2026/">C5 · SYNLAB France · Cybersecurity notice (French)</a></td>
+<td>Incident, personal data and response sections, updated December 30</td>
+</tr>
+<tr class="odd">
+<td><a href="https://fr.linkedin.com/posts/cegedim_information-cybers%C3%A9curit%C3%A9-une-vague-mondiale-activity-7537569733718573056-JDj_">C6 · Cegedim · Information Cybersécurité (French)</a></td>
+<td>Company post, paragraphs on the ITSM application, isolation and continued operations</td>
+</tr>
+<tr class="even">
+<td><a href="https://hacked.com/news/cegedim-ivanti-help-desk-data-theft/">C9 · Hacked.com · Cegedim support ticket theft</a></td>
+<td>December 14 report updated with SYNLAB’s December 29 notice</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/becoolme/ohshit/blob/e760f72d9a6416d7de97e051b94ff597e6072133/incidents/2026/2026-12-19-ivanti-itsm-integration-credentials.md">C3 · OhShit · Ivanti cloud ITSM incident</a></td>
+<td>Timeline, Dec 17 and paragraph distinguishing Cegedim</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/cegedim">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>

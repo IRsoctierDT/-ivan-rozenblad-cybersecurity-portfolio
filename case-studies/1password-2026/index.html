@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1Password · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="1Password — How unreviewed code reached a production service. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../#security-labs">
+        <img src="../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 01 · Software delivery and identity security</p>
+      <h1>1Password</h1>
+      <p class="study-title">How unreviewed code reached a production service</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>In November 2026 an intruder copied private source code and used 1Password’s release process to deploy an unauthorized change to one US backend service. That service could read customer account records. 1Password says the intruder copied some of those records and could not access vault contents or the keys protecting them. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>Where did the normal review process fail, what could the service read, and how much of the response can we time?</p>
+<p>I compared 1Password’s November 25 notice with its December 17 root cause report. The company based its vault assessment on a review of access logs, the intruder’s activity and the malicious code. Its published report does not include those underlying logs. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</p>
+<p>I reviewed <a href="https://1password.com/blog/update-on-nov-2026-security-incident">1Password’s November notice</a> and <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">December root cause report</a> directly. The separate technical appendix was unavailable. I used secondary reporting for the precise rollback timestamp, deployment count and table names. (<a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2</a>, <a href="https://github.com/bharathvaj-ganesan/bharathvaj.com/blob/372151eb7c3ee0a7c0e0bc96aa9e899521116f48/src/data/blog/_2026/1password-incident-rca.md">P5</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/timeline.csv">P6</a>)</p>
+</section>
+<section id="how-the-release-reached-production" class="level2">
+<h2>How the release reached production</h2>
+<section id="1-a-personal-device-connected-to-a-work-device" class="level3">
+<h3>1. A personal device connected to a work device</h3>
+<p>A developer ran a fraudulent recruiter’s coding exercise on a personal computer. An SSH connection led to a corporate Linux device without the full security tooling. 1Password dates the theft of the GitHub command-line OAuth token to November 14–17. I retained that interval because the more specific November 14 date comes from a secondary account. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://github.com/cheverebe/cicd-git-security-lessons/blob/67edceb2cfe5902d2efe45ea9a8f864ff6522f7d/README.md">P4</a>, <a href="https://github.com/bharathvaj-ganesan/bharathvaj.com/blob/372151eb7c3ee0a7c0e0bc96aa9e899521116f48/src/data/blog/_2026/1password-incident-rca.md">P5</a>)</p>
+</section>
+<section id="2-the-release-had-a-separate-approval-path" class="level3">
+<h3>2. The release had a separate approval path</h3>
+<p>A workflow on an unreviewed branch could read repository secrets. Secondary reports describe exposed GitHub App keys with write access, five pushes in 21 minutes and three successful deployments. The company confirms that a release tag could select code that had skipped pull-request approval. Release automation then deployed it. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2</a>, <a href="https://github.com/bharathvaj-ganesan/bharathvaj.com/blob/372151eb7c3ee0a7c0e0bc96aa9e899521116f48/src/data/blog/_2026/1password-incident-rca.md">P5</a>)</p>
+</section>
+<section id="3-the-service-already-had-read-access" class="level3">
+<h3>3. The service already had read access</h3>
+<p>1Password confirmed a partial download from two tables. Technical accounts identify users and file_references and say the service used its existing permissions and download mechanism. A review limited to new database logins could miss reads by an existing service identity. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2</a>, <a href="https://github.com/bharathvaj-ganesan/bharathvaj.com/blob/372151eb7c3ee0a7c0e0bc96aa9e899521116f48/src/data/blog/_2026/1password-incident-rca.md">P5</a>)</p>
+</section>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Copied account data.</strong> Names, email addresses, user and account identifiers, creation dates, public keys, Secure Remote Password parameters and verifiers, permissions, status, language and some file references were in scope. File references identify associations with vault items. They excluded filenames and file contents. No row count or customer total was disclosed in these sources. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2</a>)</p>
+<p><strong>Two qualifications.</strong> The first notice included last sign-in times. A secondary account of the technical analysis limits these to records dating to early 2023 or earlier. Some invitation, provisioning or recovery links contained exposed tokens. 1Password says an additional check was required and it saw no evidence of account takeover using provisioning tokens. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2</a>)</p>
+<p><strong>Vendor’s stated limits.</strong> The affected environment was 1Password.com. The vendor excluded other regions, vault contents, vault keys, client applications and browser extensions. It reported no customer data modification and advised customers to watch for unexpected invitations and recovery messages. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nov 14</td>
+<td>Initial access</td>
+<td>A developer ran the fraudulent recruitment exercise on a personal device. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+</tr>
+<tr class="even">
+<td>Nov 14–17</td>
+<td>Credential exposure</td>
+<td>The GitHub token was taken during this interval. The exact time remains uncertain. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://github.com/cheverebe/cicd-git-security-lessons/blob/67edceb2cfe5902d2efe45ea9a8f864ff6522f7d/README.md">P4</a>)</td>
+</tr>
+<tr class="odd">
+<td>Nov 17</td>
+<td>Source access</td>
+<td>The intruder downloaded private source code using the stolen token. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+</tr>
+<tr class="even">
+<td>Nov 19</td>
+<td>Detection</td>
+<td>1Password began investigating indications of unauthorized use of a corporate GitHub account. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>)</td>
+</tr>
+<tr class="odd">
+<td>Nov 19</td>
+<td>Data access</td>
+<td>An unauthorized version of one production service went live and copied account records. The order relative to the first alert is unresolved. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+</tr>
+<tr class="even">
+<td>Nov 19 · 14:11 UTC</td>
+<td>Containment</td>
+<td>1Password reports a rollback 24 minutes after deployment and a release freeze. The UTC time comes from a secondary chronology. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/timeline.csv">P6</a>)</td>
+</tr>
+<tr class="odd">
+<td>Nov 25</td>
+<td>Disclosure</td>
+<td>1Password described the intrusion, clean service restoration and work on infrastructure credentials. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>)</td>
+</tr>
+<tr class="even">
+<td>Nov 26</td>
+<td>Follow-up</td>
+<td>Last reported evidence of an unauthorized attempt. A successful return has not been established. (<a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 1</td>
+<td>Notification</td>
+<td>The vendor reported it had finished notifying affected customers. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 17</td>
+<td>Remediation review</td>
+<td>1Password marked its investigation complete and published the root cause report. CrowdStrike’s independent validation was ongoing. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>The investigation began November 19 after signs of corporate GitHub account compromise. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+<td>The initial detector, alert text, recipient and alert time are undisclosed. Time to detect cannot be calculated.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>1Password dates rollback, suspension of deployments, disabling the compromised account and revocation of the stolen token to November 19. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/timeline.csv">P6</a>)</td>
+<td>The 24 minutes measure live deployment to rollback. The interval excludes the earlier source access and gives no end time for all access.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>1Password reported removing access created by the intruder and rotating or revoking all potentially exposed internal credentials. Its investigation found an attempted return on November 26. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+<td>The public material lacks a credential inventory, per-key completion times and a full check for remaining access.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>1Password blocked inbound remote access, required full security tooling for sensitive Linux access and reserved release tags for approved automation. It restricted publishing credentials by job and repository to reviewed code and lengthened email codes from six digits to ten alphanumeric characters. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+<td>It also reported removing overly broad roles, protecting long-lived release tokens and adding detections for changes to rules, environments and repository secrets. The dates of individual changes are unavailable.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>The vendor restored a clean build, reported normal operations and finished notices December 1. Its own investigation was complete by December 17. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</td>
+<td>No final independent validation report was available in the reviewed material. The last reported attempt gives no date for a subsequent all-clear.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p>The investigation began <strong>6 calendar days</strong> before public disclosure. Notifications finished another <strong>6 days</strong> later. The reported <strong>24 minutes</strong> run from deployment to rollback. The sources give no time for the first alert or the end of all unauthorized access. (<a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7</a>, <a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9</a>)</p>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would match each production build identifier to its approved commit, tag creator and publishing job. Then I would compare service reads and downloads with the pre-release baseline. To close the case I would want the first alert, a clean build record, evidence that every exposed credential was retired, and a documented follow-up period without unexplained deployments or exports.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="evidence/timeline.csv">Timeline</a> · <a href="evidence/claims.csv">Response findings</a> · <a href="evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/primeobsession/isitahack-dot-com/blob/5bd24944449c52b14bbe6895ab91d567114a3929/README.md">M1 · IsItAHack · Editorial method</a></td>
+<td>Introduction and How it works</td>
+</tr>
+<tr class="even">
+<td><a href="https://1password.com/blog/update-on-nov-2026-security-incident">P7 · 1Password · November incident update</a></td>
+<td>Latest updates through December 17, What happened, What information was affected and What we’ve done</td>
+</tr>
+<tr class="odd">
+<td><a href="https://1password.com/blog/security-incident-root-cause-remediation-nov-2026">P9 · 1Password · Root cause and remediation</a></td>
+<td>Summary, What happened, What was taken, What we learned and What we changed</td>
+</tr>
+<tr class="even">
+<td><a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/claims.csv">P2 · IsItAHack · 1Password claim checks</a></td>
+<td>c001–c012, c020–c024, c026–c031</td>
+</tr>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-11-1password-backend-breach/timeline.csv">P6 · IsItAHack · 1Password event chronology</a></td>
+<td>t001, t002, t004, t007–t012</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/bharathvaj-ganesan/bharathvaj.com/blob/372151eb7c3ee0a7c0e0bc96aa9e899521116f48/src/data/blog/_2026/1password-incident-rca.md">P5 · Bharathvaj Ganesan · From a Fake Job to Prod</a></td>
+<td>The chain and The gaps</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/cheverebe/cicd-git-security-lessons/blob/67edceb2cfe5902d2efe45ea9a8f864ff6522f7d/README.md">P4 · cheverebe · CI/CD and Git repository security lessons</a></td>
+<td>What happened, Root causes, control notes on lines 67, 92, 154 and 160</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/1password-2026">View on GitHub</a>
+    <a href="../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- Generated from README.md by _tools/render_breach_studies.py -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deloitte · Security Labs · Ivan Rozenblad</title>
+  <meta name="description" content="Deloitte — Reconciling two discovery dates in a payroll incident. A 2026 incident response case study based on public evidence.">
+  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/study.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Portfolio">
+      <a class="brand" href="../../../#security-labs">
+        <img src="../../../assets/img/favicon.svg" width="28" height="28" alt="">Security Labs
+      </a>
+      <a class="btn btn-ghost" href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF)</a>
+    </nav>
+  </header>
+  <main class="wrap study" id="main">
+    <header>
+      <p class="study-label">Security lab 05 · Employee data and incident chronology</p>
+      <h1>Deloitte</h1>
+      <p class="study-title">Reconciling two discovery dates in a payroll incident</p>
+      <p class="study-author">Ivan Rozenblad · Public evidence review · January 1, 2027</p>
+      <nav class="study-nav" aria-label="In this study">
+        <a href="#timeline">Timeline</a>
+        <a href="#incident-response">Response</a>
+        <a href="#lab-result">Lab result</a>
+        <a href="#evidence-key">Sources</a>
+      </nav>
+    </header>
+<section id="executive-summary" class="level2">
+<h2>Executive summary</h2>
+<p>An intruder accessed internal US payroll data. Deloitte’s sample notice places detection on September 21 and the determination that personal information may have been affected on November 12. The records for Oregon, Delaware and Texas each give <strong>389,450</strong> people overall. December 11 was a disclosure and filing date. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</p>
+</section>
+<section id="objective-and-method" class="level2">
+<h2>Objective and method</h2>
+<p>Why do the filings give two discovery dates, and which date best answers when Deloitte first detected the intrusion?</p>
+<p>I compared the Delaware and California copies of Deloitte’s letter with the discovery fields in Oregon and Delaware. The letters describe two distinct findings. State records alone do not explain why the agencies used different milestones. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>)</p>
+</section>
+<section id="impact-and-scope" class="level2">
+<h2>Impact and scope</h2>
+<p><strong>Population.</strong> Deloitte described US payroll data and excluded clients and client systems in press statements. Oregon and Delaware each list 389,450 people. Delaware reports 825 residents and Massachusetts records 12,556. Neither local number increases the overall figure. (<a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-12-deloitte-us-payroll-data-breach/claims.csv">T1</a>, <a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>)</p>
+<p><strong>Fields.</strong> Depending on the record, names, Social Security numbers, dates of birth, pay information, bank account and routing numbers, and corporate card numbers could be involved. The sample letter excludes card expiration dates and security codes. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>)</p>
+</section>
+<section id="timeline" class="level2">
+<h2>Incident timeline · 2026</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Date</th>
+<th scope="col">Milestone</th>
+<th scope="col">Public evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sep 21</td>
+<td>Detection</td>
+<td>The sample letter puts identification of the incident on September 21. Oregon uses this date for discovery. One account reports same-day blocking. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://github.com/Keyrook-com/keyrook-news-posts/blob/651454b1c9bdd6f2b3b5c79a6c0242cca76f99e9/posts/2026-12-12-deloitte-payroll-breach-social-security-bank-details/index.md">T2</a>)</td>
+</tr>
+<tr class="even">
+<td>Sep 22</td>
+<td>Filing field</td>
+<td>Oregon’s access range ends September 22. Texas lists September 22 for both start and end. Neither record supplies an access log. (<a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</td>
+</tr>
+<tr class="odd">
+<td>Nov 12</td>
+<td>Scope finding</td>
+<td>Deloitte determined that individuals’ information may have been affected. Delaware and Texas use this date for discovery. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 10</td>
+<td>Internal communication</td>
+<td>Reporting describes a leadership email to US staff. (<a href="https://github.com/Keyrook-com/keyrook-news-posts/blob/651454b1c9bdd6f2b3b5c79a6c0242cca76f99e9/posts/2026-12-12-deloitte-payroll-breach-social-security-bank-details/index.md">T2</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 11</td>
+<td>Disclosure</td>
+<td>The sample letter, public acknowledgment and Oregon, California and Delaware entries date to December 11. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</td>
+</tr>
+<tr class="even">
+<td>Dec 12</td>
+<td>State report</td>
+<td>Massachusetts recorded 12,556 residents under 2026-2229. Its report date differs from California’s. (<a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5</a>, <a href="https://oag.ca.gov/privacy/databreach/list">F9</a>)</td>
+</tr>
+<tr class="odd">
+<td>Dec 15</td>
+<td>Texas posting</td>
+<td>Texas also lists 389,450 overall, including 37,296 in Texas. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-12-deloitte-us-payroll-data-breach/claims.csv">T1</a>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="incident-response" class="level2">
+<h2>Incident response</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Phase</th>
+<th scope="col">Reported action or finding</th>
+<th scope="col">Evidence limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Detection</td>
+<td>The firm says it identified unauthorized payroll access on September 21. The November 12 finding concerns the contents of the files. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>)</td>
+<td>The first alert is undisclosed. The two milestones fit the different state fields, although the reasons for each filing choice are unknown.</td>
+</tr>
+<tr class="even">
+<td>Containment</td>
+<td>Deloitte said it immediately moved to block access, contained the incident, brought in outside investigators and contacted law enforcement. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>)</td>
+<td>September 22 also appears in the index. It does not establish continuing access after the reported block. Precise timing is unresolved.</td>
+</tr>
+<tr class="odd">
+<td>Eradication</td>
+<td>Deloitte reported blocking further activity and examining files for personal data. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>)</td>
+<td>The entry route, removal of any persistence and results of checks for repeat access have not been established.</td>
+</tr>
+<tr class="even">
+<td>Remediation</td>
+<td>Deloitte reported improvements to security safeguards and offered 24 months of Experian IdentityWorks with identity restoration assistance. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>)</td>
+<td>No specific change to payroll permissions, identity controls or export restrictions was documented in this material.</td>
+</tr>
+<tr class="odd">
+<td>Recovery</td>
+<td>Deloitte reported no evidence of publication or misuse at the time of its letter. It arranged identity protection for affected personnel. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4</a>)</td>
+<td>The evidence does not establish a payroll outage, a restoration time or a completed technical review of residual access.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="lab-result" class="level2">
+<h2>Lab result</h2>
+<p><strong>52 days</strong> separate September 21 and November 12. Another <strong>29 days</strong> elapsed before the December 11 notice, for <strong>81 days</strong> from identification to notice. Treating all 81 days as attacker access would misstate the evidence. The three identical overall totals represent one reported population. (<a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3</a>, <a href="https://justice.oregon.gov/consumer/databreach/">F5</a>, <a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7</a>, <a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>)</p>
+<section id="state-filing-comparison-from-breachledger" class="level3">
+<h3>State filing comparison from BreachLedger</h3>
+<div class="filings" role="region" aria-label="State filing comparison" tabindex="0">
+<table>
+<thead>
+<tr class="header">
+<th scope="col">State</th>
+<th scope="col">Start</th>
+<th scope="col">Discovery</th>
+<th scope="col">Reported</th>
+<th scope="col">Overall</th>
+<th scope="col">In state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CA</td>
+<td>Sep 21</td>
+<td>—</td>
+<td>Dec 11</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>DE</td>
+<td>Sep 21</td>
+<td>Nov 12</td>
+<td>Dec 11</td>
+<td>389,450</td>
+<td>825</td>
+</tr>
+<tr class="odd">
+<td>OR</td>
+<td>Sep 21</td>
+<td>Sep 21</td>
+<td>Dec 11</td>
+<td>389,450</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>TX</td>
+<td>Sep 22</td>
+<td>Nov 12</td>
+<td>Dec 15</td>
+<td>389,450</td>
+<td>37,296</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A dash indicates a blank field. The <a href="../evidence/filings.csv">selected filing rows</a> retain the original identifiers and end dates. Repeated overall counts describe the same reported population. Texas dates reflect public posting. (<a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1</a>, <a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2</a>)</p>
+</section>
+<section id="proposed-validation" class="level3">
+<h3>Proposed validation</h3>
+<p>I would compare payroll file reads with job responsibilities, examine bulk exports around September 21–22 and verify whether any deposit instructions changed. A closure review should tie the reported access block to session records and subsequent payroll integrity checks.</p>
+</section>
+</section>
+<section id="reproduce-the-review" class="level2">
+<h2>Reproduce the review</h2>
+<p>Run the following command from the repository root with Python 3.10 or later. It reads the bundled records offline. It checks dates and references and compares the state fields without collecting personal information.</p>
+<pre class="sh"><code>python3 case-studies/2026-breach-investigations/review.py</code></pre>
+<p><a href="../evidence/timeline.csv">Timeline</a> · <a href="../evidence/claims.csv">Response findings</a> · <a href="../evidence/sources.csv">Source ledger</a> · <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations">All seven labs and method</a></p>
+</section>
+<section id="evidence-key" class="level2">
+<h2>Evidence key</h2>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">Source</th>
+<th scope="col">Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/harbour-tools/breach-ledger/9e63c8249a76d6cd4bffa3cf0f5792d4defa2291/api/v1/filings.csv">F1 · BreachLedger · US statutory filings</a></td>
+<td>Filing IDs in the 13-row extract, including TX BR-0005615 and BR-0005616</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/harbour-tools/breach-ledger/blob/e60d57677b0bd971b0af7d2fcef14e8b990b1f3f/README.md">F2 · BreachLedger · Field definitions</a></td>
+<td>Data Dictionary &amp; Coverage Notes</td>
+</tr>
+<tr class="odd">
+<td><a href="https://justice.oregon.gov/consumer/databreach/">F5 · Oregon Department of Justice · Data Security Breaches</a></td>
+<td>Vagaro, Deloitte LLP and Abbott Cancer Diagnostics rows, including Date Notice Sent</td>
+</tr>
+<tr class="even">
+<td><a href="https://data.delaware.gov/resource/dir6-wx8v.json">F7 · Delaware Open Data · Data breach notifications</a></td>
+<td>Vagaro, Inc. and Deloitte LLP, December 2026, total_affected and breach_discovered</td>
+</tr>
+<tr class="odd">
+<td><a href="https://oag.ca.gov/privacy/databreach/list">F9 · California DOJ · Submitted breach notifications</a></td>
+<td>December 11 and 21 rows for Abbott Cancer Diagnostics, Kirkland &amp; Ellis, Deloitte and Vagaro</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/primeobsession/isitahack-dot-com/blob/5bd24944449c52b14bbe6895ab91d567114a3929/README.md">M1 · IsItAHack · Editorial method</a></td>
+<td>Introduction and How it works</td>
+</tr>
+<tr class="odd">
+<td><a href="https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2026/12/Deloitte-LLP.pdf">T3 · Deloitte · Individual letter filed in Delaware</a></td>
+<td>Page 1, What Happened and What We Are Doing</td>
+</tr>
+<tr class="even">
+<td><a href="https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf">T4 · Deloitte · Redacted California notice</a></td>
+<td>Pages 1–2, data fields, response, Experian and identity restoration</td>
+</tr>
+<tr class="odd">
+<td><a href="https://raw.githubusercontent.com/primeobsession/isitahack-dot-com/5bd24944449c52b14bbe6895ab91d567114a3929/data/incidents/2026-12-deloitte-us-payroll-data-breach/claims.csv">T1 · IsItAHack · Deloitte claim checks</a></td>
+<td>c001–c006, c008–c010, c012, c014</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/Keyrook-com/keyrook-news-posts/blob/651454b1c9bdd6f2b3b5c79a6c0242cca76f99e9/posts/2026-12-12-deloitte-payroll-breach-social-security-bank-details/index.md">T2 · Keyrook · Deloitte payroll breach</a></td>
+<td>Opening paragraphs and From intrusion to notification</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.mass.gov/doc/data-breach-report-2026/download">K5 · Massachusetts OCABR · 2026 breach notification report</a></td>
+<td>PDF pages 244–245, records 2026-2216 and 2026-2229</td>
+</tr>
+</tbody>
+</table>
+</section>
+  </main>
+  <footer class="wrap study-nav">
+    <a href="../../../#security-labs">← All seven case studies</a>
+    <a href="https://github.com/IRsoctierDT/ivan-rozenblad-cybersecurity-portfolio/tree/main/case-studies/2026-breach-investigations/deloitte">View on GitHub</a>
+    <a href="../../../case-studies/2026-breach-investigations/2026-breach-review.pdf" type="application/pdf">Full report (PDF, 20 pages)</a>
+  </footer>
+</body>
+</html>
