@@ -1,0 +1,50 @@
+F1 SHA-256 and 13 selected records match.
+7 cases | 42 sources | 43 events | 35 response findings | 13 filings
+
+Elapsed calendar days
+  1password  detection to disclosure  6
+  1password  disclosure to notices  6
+  doordash  disclosure to count  4
+  vagaro  detection to review  45
+  vagaro  detection to public  56
+  vagaro  detection to filing  59
+  abbott  access to detection  approximately 19
+  abbott  detection to disclosure  8
+  abbott  detection to notices  156
+  abbott  review to notices  18
+  deloitte  detection to review  52
+  deloitte  review to notices  29
+  deloitte  detection to notices  81
+  kirkland-ellis  access to filing  67
+  cegedim  access to disclosure  2
+  cegedim  access to client  5
+  cegedim  access to notice  19
+
+vagaro | 4 state entries
+  affected_total  16,880,667  (DE, OR)
+  affected_total  unknown  (CA, WA)
+  discovered_date  2026-10-23  (DE, OR, WA)
+  discovered_date  unknown  (CA)
+  DE only  100,788
+  WA only  71,910
+
+abbott | 4 state entries
+  affected_total  14,458,982  (TX)
+  affected_total  unknown  (CA, OR, WA)
+  discovered_date  2026-07-08  (OR, TX, WA)
+  discovered_date  unknown  (CA)
+  TX only  1,315,174
+  WA only  197,346
+
+deloitte | 4 state entries
+  affected_total  389,450  (DE, OR, TX)
+  affected_total  unknown  (CA)
+  discovered_date  2026-09-21  (OR)
+  discovered_date  2026-11-12  (DE, TX)
+  discovered_date  unknown  (CA)
+  TX only  37,296
+  DE only  825
+
+kirkland-ellis | 1 state entries
+  affected_total  unknown  (CA)
+  discovered_date  unknown  (CA)

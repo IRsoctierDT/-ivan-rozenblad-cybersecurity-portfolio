@@ -1,0 +1,14 @@
+case_id,filing_id,source,source_record_id,org_name,entity_key,reported_date,breach_start_date,breach_end_date,discovered_date,affected_total,affected_jurisdiction
+vagaro,bc37c8734ee56a0d,DE_AG,de-1bd4f9135071ee23,"Vagaro, Inc.",vagaro,2026-12-22,2026-10-23,,2026-10-23,16880667,100788
+vagaro,18f55c08902b93fe,CA_AG,ca-6c8358041fcf7eea,Vagaro,vagaro,2026-12-21,2026-10-23,,,,
+vagaro,a67d167fa48e7126,WA_AG,26988,Vagaro,vagaro,2026-12-21,2026-10-23,2026-10-23,2026-10-23,,71910
+vagaro,bd8a4f89c39cd2bd,OR_AG,or-2b5cb75197d71977,Vagaro,vagaro,2026-12-21,2026-10-23,,2026-10-23,16880667,
+deloitte,36fb9748dc7645e5,TX_AG,BR-0005615,Deloitte LLP,deloitte,2026-12-15,2026-09-22,2026-09-22,2026-11-12,389450,37296
+abbott,5e337d7ca6f11316,TX_AG,BR-0005616,Abbott Cancer Diagnostics (formerly known as Exact Sciences),abbottcancerdiagnosticsformerlyknownasexactsciences,2026-12-15,2026-06-19,2026-07-17,2026-07-08,14458982,1315174
+deloitte,11d6a34b80f309f8,DE_AG,de-628420d89588edfc,Deloitte LLP,deloitte,2026-12-11,2026-09-21,,2026-11-12,389450,825
+deloitte,4db3f1a9569526d1,OR_AG,or-67196d8da3631a2f,Deloitte LLP,deloitte,2026-12-11,2026-09-21,2026-09-22,2026-09-21,389450,
+kirkland-ellis,865a769a8e4c2dc8,CA_AG,ca-d26bf978dec8b841,Kirkland & Ellis LLP,kirklandellis,2026-12-11,2026-10-05,,,,
+abbott,b62ecfc0b884cc4c,CA_AG,ca-a5753369819349f2,Abbott Cancer Diagnostics (formerly known as Exact Sciences),abbottcancerdiagnosticsformerlyknownasexactsciences,2026-12-11,2026-06-19,,,,
+deloitte,ca9b1afa23138f4b,CA_AG,ca-f4e31662f4623e1f,Deloitte LLP,deloitte,2026-12-11,2026-09-21,,,,
+abbott,9b8f95fac84d3087,OR_AG,or-b080b6f66b371d81,Abbott Cancer Diagnostics,abbottcancerdiagnostics,2026-08-06,2026-07-08,2026-07-08,2026-07-08,,
+abbott,308b0ed4c093cdb4,WA_AG,26844,Abbott Cancer Diagnostics,abbottcancerdiagnostics,2026-08-05,,,2026-07-08,,197346

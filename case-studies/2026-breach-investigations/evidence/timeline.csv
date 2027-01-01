@@ -1,0 +1,44 @@
+case_id,event_id,date_or_range,milestone,finding,source_ids
+1password,interview,2026-11-14,Initial access,A developer ran the fraudulent recruitment exercise on a personal device.,P9
+1password,token,2026-11-14/2026-11-17,Credential exposure,The GitHub token was taken during this interval. The exact time remains uncertain.,P9 P4
+1password,code,2026-11-17,Source access,The intruder downloaded private source code using the stolen token.,P9
+1password,detection,2026-11-19,Detection,1Password began investigating indications of unauthorized use of a corporate GitHub account.,P7
+1password,release,2026-11-19,Data access,An unauthorized version of one production service went live and copied account records. The order relative to the first alert is unresolved.,P9
+1password,rollback,2026-11-19T14:11Z,Containment,1Password reports a rollback 24 minutes after deployment and a release freeze. The UTC time comes from a secondary chronology.,P9 P6
+1password,disclosure,2026-11-25,Disclosure,"1Password described the intrusion, clean service restoration and work on infrastructure credentials.",P7
+1password,attempt,2026-11-26,Follow-up,Last reported evidence of an unauthorized attempt. A successful return has not been established.,P9
+1password,notices,2026-12-01,Notification,The vendor reported it had finished notifying affected customers.,P7
+1password,analysis,2026-12-17,Remediation review,1Password marked its investigation complete and published the root cause report. CrowdStrike’s independent validation was ongoing.,P7 P9
+doordash,window,2026-10-22/2026-11-25,Reported activity,A customer email described this range. Coverage differs on whether it describes probing or access to records throughout the period.,D1 D0
+doordash,detection,2026-11,Detection,DoorDash said it discovered unauthorized access during November. The help pages give no day.,D5 D6
+doordash,disclosure,2026-12-03,Disclosure,Public guidance described the response. DoorDash reported direct notices to affected users and a call center.,D5 R1 D0
+doordash,count,2026-12-07,External estimate,HIBP added a collection described as approximately 273.9 million distinct email addresses.,D7
+doordash,statement,2026-12-08,Scope update,Business Insider reported that DoorDash declined to validate HIBP’s figures.,D8
+vagaro,detection,2026-10-23,Detection,Vagaro identified suspicious network activity. Its investigation placed the unauthorized access on the same day.,V3 F8
+vagaro,review,2026-12-07,Scope finding,"At the conclusion of its investigation, Vagaro determined the key file had also been obtained. It identified the Washington population.",V3
+vagaro,public,2026-12-18,Public notice,Vagaro’s support notice carries a December 18 timestamp. It describes repairs and mandatory two-factor authentication for new logins.,V5 R2
+vagaro,filing,2026-12-21,Reporting,"The Washington letter is dated December 21. California, Oregon and Washington index entries carry that date.",V3 F5 F8 F9
+vagaro,notices,2026-12-21/2026-12-30,Planned notification,"Vagaro scheduled email and text notices in stages because of call center constraints, with substitute notice for people without contact details.",V3
+vagaro,count,2026-12-22,Reporting,"Delaware’s record repeats Oregon’s total of 16,880,667 people.",F7 F5
+abbott,access,2026-06-19,Approximate start,The sample letter dates unauthorized access to around June 19. California and Texas list this date.,A6 A7 A9
+abbott,detection,2026-07-08,Detection,"Abbott Cancer Diagnostics discovered the access. The Texas, Oregon and Washington entries share this discovery date.",A6 F5 F8 F1
+abbott,disclosure,2026-07-16,Disclosure,Abbott issued its initial public statement on the incident.,A5
+abbott,end,2026-07-17,Filing field,Texas lists July 17 as the breach end. The field gives no details of a successful containment action.,F1 A9
+abbott,vishing,2026-08-05,Scope update,Abbott identified voice phishing and personal or health data. Washington recorded the incident August 5 and Oregon August 6.,A5 F5 F8
+abbott,review,2026-11-23,Data review,Abbott completed manual and automated reviews of the information and people affected.,A6
+abbott,notices,2026-12-11,Notification,Abbott announced individual notifications. California lists the filing that day.,A5 F9
+abbott,count,2026-12-15,Texas posting,"The Texas posting lists 1,315,174 Texans. The 14,458,982 overall figure comes from filing indexes.",A8 A9 F1
+abbott,estimate,2026-12-17,Count review,SecurityWeek reported the same overall figure from three filing trackers and said it could not independently verify it.,A8 A0
+deloitte,detection,2026-09-21,Detection,The sample letter puts identification of the incident on September 21. Oregon uses this date for discovery. One account reports same-day blocking.,T3 F5 T2
+deloitte,end,2026-09-22,Filing field,Oregon’s access range ends September 22. Texas lists September 22 for both start and end. Neither record supplies an access log.,F5 F1
+deloitte,review,2026-11-12,Scope finding,Deloitte determined that individuals’ information may have been affected. Delaware and Texas use this date for discovery.,T3 F7 F1
+deloitte,staff,2026-12-10,Internal communication,Reporting describes a leadership email to US staff.,T2
+deloitte,notices,2026-12-11,Disclosure,"The sample letter, public acknowledgment and Oregon, California and Delaware entries date to December 11.",T3 T4 F5 F7 F9
+deloitte,massachusetts,2026-12-12,State report,"Massachusetts recorded 12,556 residents under 2026-2229. Its report date differs from California’s.",K5 F9
+deloitte,count,2026-12-15,Texas posting,"Texas also lists 389,450 overall, including 37,296 in Texas.",F1 T1
+kirkland-ellis,access,2026-10-05,Incident,California gives October 5 as the breach date. The notice describes an impostor misleading personnel and accessing network files.,K3 K4
+kirkland-ellis,filing,2026-12-11,Reporting,California and Massachusetts reported the incident on December 11. Massachusetts lists six residents and marks Social Security numbers as involved.,F9 K5 R2
+cegedim,access,2026-12-10,Access and response,SYNLAB dates the portal download and the start of Cegedim’s security measures to December 10.,C5 C9
+cegedim,disclosure,2026-12-12,Disclosure,Cegedim reported isolation and containment. Its teams were deploying updates at the time of the attack.,C6 R2 C9
+cegedim,client,2026-12-15,Client notification,SYNLAB’s coordinating body learned about the unauthorized access that had occurred five days earlier.,C5
+cegedim,notice,2026-12-29,Client disclosure,"SYNLAB described the data involved, response and reporting to France’s privacy authority, CNIL. The notice was updated December 30.",C5 C9

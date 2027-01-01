@@ -1,0 +1,11 @@
+case_id,event_id,date_or_range,milestone,finding,source_ids
+1password,interview,2026-11-14,Initial access,A developer ran the fraudulent recruitment exercise on a personal device.,P9
+1password,token,2026-11-14/2026-11-17,Credential exposure,The GitHub token was taken during this interval. The exact time remains uncertain.,P9 P4
+1password,code,2026-11-17,Source access,The intruder downloaded private source code using the stolen token.,P9
+1password,detection,2026-11-19,Detection,1Password began investigating indications of unauthorized use of a corporate GitHub account.,P7
+1password,release,2026-11-19,Data access,An unauthorized version of one production service went live and copied account records. The order relative to the first alert is unresolved.,P9
+1password,rollback,2026-11-19T14:11Z,Containment,1Password reports a rollback 24 minutes after deployment and a release freeze. The UTC time comes from a secondary chronology.,P9 P6
+1password,disclosure,2026-11-25,Disclosure,"1Password described the intrusion, clean service restoration and work on infrastructure credentials.",P7
+1password,attempt,2026-11-26,Follow-up,Last reported evidence of an unauthorized attempt. A successful return has not been established.,P9
+1password,notices,2026-12-01,Notification,The vendor reported it had finished notifying affected customers.,P7
+1password,analysis,2026-12-17,Remediation review,1Password marked its investigation complete and published the root cause report. CrowdStrike’s independent validation was ongoing.,P7 P9
