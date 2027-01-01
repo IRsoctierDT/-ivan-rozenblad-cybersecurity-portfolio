@@ -41,6 +41,7 @@ Flagship work ships under the **IANUA** ecosystem:
 - **[IANUA](https://github.com/IRsoctierDT/IANUA)** — local-first AI operations / cyber command center: agentic triage, MITRE ATT&CK mapping, RAG, policy-gated tools, tamper-evident audit, reproducible case studies. Docs: [irsoctierdt.github.io/IANUA](https://irsoctierdt.github.io/IANUA/).
 - **[IANUA-Broker](https://github.com/IRsoctierDT/IANUA-Broker)** — offline-by-default MCP / local-agent posture scanner (`mcpscan`), published on PyPI as [`ianua-broker`](https://pypi.org/project/ianua-broker/). Now on the v1.14 line, which adds a per-framework-item compliance scorecard. Docs: [irsoctierdt.github.io/IANUA-Broker](https://irsoctierdt.github.io/IANUA-Broker/).
 - **[Agent Trust Broker](./projects/agent-trust-broker.md)** — zero-trust agent identity, scoped short-lived credentials, allow/deny/escalate policy, hash-chained audit; fail-closed reference implementation for privileged tool dispatch.
+- **[EAODS v3 Enterprise](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition)** — enterprise AI operator documentation / governance / cyber-defense suite with schema validation and CI gates; its patterns are implemented in Agent Trust Broker and IANUA. Docs: [irsoctierdt.github.io/EAODS-v3-Enterprise-Edition](https://irsoctierdt.github.io/EAODS-v3-Enterprise-Edition/).
 - **AppSec supply-chain lab** — dependency and SBOM-oriented detection / remediation practice environment (in progress).
 
 Completed since the last update (Sep 2026):
@@ -49,8 +50,6 @@ Completed since the last update (Sep 2026):
 - **[Vanguard Ledger](https://github.com/IRsoctierDT/Vanguard-Ledger)** — security assessment of a B2B invoicing platform: ten vulnerability classes found and remediated with verifiable proof.
 - **[Palisade](https://github.com/IRsoctierDT/Palisade)** — AWS baseline hardening, a CloudTrail forensic dataset, Python log analysis, and a formal incident assessment.
 - **[Opportunity Threat Model](./projects/opportunity-threat-model.md)** — cloud threat model with four trust boundaries, a nine-threat STRIDE matrix, and a multi-cloud IAM posture workbench.
-
-**[EAODS v3 Enterprise](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition)** (AI operator governance suite) is now archived; its patterns carry forward into Agent Trust Broker and IANUA.
 
 ## Credentials path
 
