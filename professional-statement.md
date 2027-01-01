@@ -53,22 +53,22 @@ Completed since the last update (Sep 2026):
 
 ## Credentials
 
-**Earned** — verifiable on my [Credly profile](https://www.credly.com/users/ivan-rozenblad):
+**Earned** — each links to its Credly verification page; full wallet on my [Credly profile](https://www.credly.com/users/ivan-rozenblad):
 
 | Credential | Issuer | Issued |
 |---|---|---|
-| Google Cybersecurity Professional Certificate (v.2) | Coursera | Nov 15, 2026 |
-| Google AI Professional Certificate | Coursera | Nov 25, 2026 |
-| Google AI for App Deployment | Coursera | Nov 25, 2026 |
-| Google AI for App Building | Coursera | Nov 23, 2026 |
-| Google AI for Data Analysis | Coursera | Nov 22, 2026 |
-| Google AI for Content Creation | Coursera | Nov 21, 2026 |
-| Google AI for Research and Insights | Coursera | Nov 21, 2026 |
-| Google AI for Writing and Communicating | Coursera | Nov 21, 2026 |
-| Google AI Fundamentals | Coursera | Nov 20, 2026 |
-| Google AI for Brainstorming and Planning | Coursera | Nov 19, 2026 |
+| [Google Cybersecurity Professional Certificate (v.2)](https://www.credly.com/badges/d741871d-bd19-4cba-bceb-1caf8fb5a96c/public_url) | Coursera | Nov 15, 2026 |
+| [Google AI Professional Certificate](https://www.credly.com/badges/c60b5d1a-da3c-4a5f-a0d4-b7b399feda9f/public_url) | Coursera | Nov 25, 2026 |
+| [Google AI for App Deployment](https://www.credly.com/badges/0da63706-bb72-4dcd-9814-1c28341e7311/public_url) | Coursera | Nov 25, 2026 |
+| [Google AI for App Building](https://www.credly.com/badges/70439634-f3e2-43b1-9eea-e0ae869a79a3/public_url) | Coursera | Nov 23, 2026 |
+| [Google AI for Data Analysis](https://www.credly.com/badges/370b58ae-d564-4c2d-bc5b-893844baaa9e/public_url) | Coursera | Nov 22, 2026 |
+| [Google AI for Content Creation](https://www.credly.com/badges/be0efb48-5542-4b7c-a934-5f1653d21fef/public_url) | Coursera | Nov 21, 2026 |
+| [Google AI for Research and Insights](https://www.credly.com/badges/a568b11e-6972-4a03-ad16-447e23570e76/public_url) | Coursera | Nov 21, 2026 |
+| [Google AI for Writing and Communicating](https://www.credly.com/badges/d09ddb5b-b3a2-4c0e-b50e-526ba5f4c819/public_url) | Coursera | Nov 21, 2026 |
+| [Google AI Fundamentals](https://www.credly.com/badges/5a198acb-25ee-4786-a6b0-397a805062cc/public_url) | Coursera | Nov 20, 2026 |
+| [Google AI for Brainstorming and Planning](https://www.credly.com/badges/6bec3a0e-704a-4ecc-a8e3-f38e634ce91c/public_url) | Coursera | Nov 19, 2026 |
 
-**Membership:** ISC2 Candidate (current through Apr 30, 2027).
+**Membership:** [ISC2 Candidate](https://www.credly.com/badges/f8151cee-a381-4807-884a-28a45b87c70e/public_url) (issued Apr 28, 2026; current through Apr 30, 2027).
 
 **In progress and planned:**
 

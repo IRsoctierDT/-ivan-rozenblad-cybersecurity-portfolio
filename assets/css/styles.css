@@ -134,6 +134,8 @@ img { max-width: 100%; }
   background: var(--bg-elev); border: 1px solid var(--line);
   padding: 0.4rem 0.65rem; border-radius: 8px;
 }
+a.skill { text-decoration: none; }
+a.skill:hover, a.skill:focus-visible { border-color: var(--green); color: var(--green); }
 
 .artifact a { text-decoration: none; color: inherit; display: block; height: 100%; }
 .artifact a:hover h3 { color: var(--green); }
