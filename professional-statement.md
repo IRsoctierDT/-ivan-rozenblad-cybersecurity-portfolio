@@ -40,7 +40,7 @@ Flagship work ships under the **IANUA** ecosystem:
 
 - **[IANUA](https://github.com/IRsoctierDT/IANUA)** — local-first AI operations / cyber command center: agentic triage, MITRE ATT&CK mapping, RAG, policy-gated tools, tamper-evident audit, reproducible case studies. Docs: [irsoctierdt.github.io/IANUA](https://irsoctierdt.github.io/IANUA/).
 - **[IANUA-Broker](https://github.com/IRsoctierDT/IANUA-Broker)** — offline-by-default MCP / local-agent posture scanner (`mcpscan`), published on PyPI as [`ianua-broker`](https://pypi.org/project/ianua-broker/). Now on the v1.14 line, which adds a per-framework-item compliance scorecard. Docs: [irsoctierdt.github.io/IANUA-Broker](https://irsoctierdt.github.io/IANUA-Broker/).
-- **[Agent Trust Broker](./projects/agent-trust-broker.md)** — zero-trust agent identity, scoped short-lived credentials, allow/deny/escalate policy, hash-chained audit; fail-closed reference implementation for privileged tool dispatch.
+- **[Agent Trust Broker](https://github.com/IRsoctierDT/agent-trust-broker)** — zero-trust agent identity, scoped short-lived credentials, allow/deny/escalate policy, hash-chained audit; fail-closed reference implementation for privileged tool dispatch.
 - **[EAODS v3 Enterprise](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition)** — enterprise AI operator documentation / governance / cyber-defense suite with schema validation and CI gates; its patterns are implemented in Agent Trust Broker and IANUA. Docs: [irsoctierdt.github.io/EAODS-v3-Enterprise-Edition](https://irsoctierdt.github.io/EAODS-v3-Enterprise-Edition/).
 - **AppSec supply-chain lab** — dependency and SBOM-oriented detection / remediation practice environment (in progress).
 
@@ -49,9 +49,28 @@ Completed since the last update (Sep 2026):
 - **[Project Drumline II](https://github.com/IRsoctierDT/Project-Drumline-II)** — SOC investigation confirming a 96-minute web-to-database intrusion with staged exfiltration, from four correlated log sources.
 - **[Vanguard Ledger](https://github.com/IRsoctierDT/Vanguard-Ledger)** — security assessment of a B2B invoicing platform: ten vulnerability classes found and remediated with verifiable proof.
 - **[Palisade](https://github.com/IRsoctierDT/Palisade)** — AWS baseline hardening, a CloudTrail forensic dataset, Python log analysis, and a formal incident assessment.
-- **[Opportunity Threat Model](./projects/opportunity-threat-model.md)** — cloud threat model with four trust boundaries, a nine-threat STRIDE matrix, and a multi-cloud IAM posture workbench.
+- **[Opportunity Threat Model](https://github.com/IRsoctierDT/Opportunity-Threat-Model)** — cloud threat model with four trust boundaries, a nine-threat STRIDE matrix, and a multi-cloud IAM posture workbench.
 
-## Credentials path
+## Credentials
+
+**Earned** — verifiable on my [Credly profile](https://www.credly.com/users/ivan-rozenblad):
+
+| Credential | Issuer | Issued |
+|---|---|---|
+| Google Cybersecurity Professional Certificate (v.2) | Coursera | Nov 15, 2026 |
+| Google AI Professional Certificate | Coursera | Nov 25, 2026 |
+| Google AI for App Deployment | Coursera | Nov 25, 2026 |
+| Google AI for App Building | Coursera | Nov 23, 2026 |
+| Google AI for Data Analysis | Coursera | Nov 22, 2026 |
+| Google AI for Content Creation | Coursera | Nov 21, 2026 |
+| Google AI for Research and Insights | Coursera | Nov 21, 2026 |
+| Google AI for Writing and Communicating | Coursera | Nov 21, 2026 |
+| Google AI Fundamentals | Coursera | Nov 20, 2026 |
+| Google AI for Brainstorming and Planning | Coursera | Nov 19, 2026 |
+
+**Membership:** ISC2 Candidate (current through Apr 30, 2027).
+
+**In progress and planned:**
 
 - **CompTIA Security+** — in progress
 - **PCI Professional (PCIP)** — next, with a focus on PCI DSS v4.0.1 scope reduction and Requirement 11 security testing
@@ -77,4 +96,5 @@ Alongside certification study I am working through network security, applied cry
 
 **Ivan Rozenblad** · Emeryville, CA  
 GitHub: [@IRsoctierDT](https://github.com/IRsoctierDT) · Email: irozenblad@icloud.com  
+Credly: [ivan-rozenblad](https://www.credly.com/users/ivan-rozenblad)  
 Portfolio: https://irsoctierdt.github.io/-ivan-rozenblad-cybersecurity-portfolio/

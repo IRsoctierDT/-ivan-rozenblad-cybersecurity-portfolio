@@ -1,7 +1,7 @@
 # Opportunity Threat Model
 
 **Status:** Complete — threat model and workbench documented  
-**Repos:** not currently public
+**Repos:** https://github.com/IRsoctierDT/Opportunity-Threat-Model
 
 A cloud security threat modeling specification paired with an interactive multi-cloud IAM posture workbench. It shows how identity over-privilege, public storage misconfiguration, console drift and standing admin credentials chain together across trust boundaries, and how each link is mitigated.
 
