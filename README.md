@@ -35,6 +35,10 @@ Verified badges on [Credly](https://www.credly.com/users/ivan-rozenblad): Google
 
 Edit the case study’s `README.md`, then run `python3 _tools/render_breach_studies.py` from the repository root with Python 3.10+ and Pandoc 3. Commit the generated pages with their sources. Use `--check` to confirm the pages are current. The published site serves plain HTML.
 
+## Checking site links
+
+After staging site changes, run `python3 _tools/check_site_links.py`. Each linked folder needs a tracked `index.html` because the static Pages workflow does not render a folder’s README.
+
 ## Contact
 
 **Ivan Rozenblad** · Emeryville, CA  
